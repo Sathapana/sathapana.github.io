@@ -44,6 +44,15 @@
     });
   }
 
+  // Fade out (CSS .is-leaving), then remove; the timeout covers a skipped transitionend.
+  function hideBanner(box) {
+    box.removeAttribute("id");
+    box.classList.add("is-leaving");
+    var done = function () { box.remove(); };
+    box.addEventListener("transitionend", done, { once: true });
+    setTimeout(done, 300);
+  }
+
   function showBanner() {
     if (document.getElementById("consent")) return;
     var box = document.createElement("div");
@@ -63,7 +72,7 @@
       btn.addEventListener("click", function () {
         var granted = b[0] === "accept";
         set(granted ? "granted" : "denied");
-        box.remove();
+        hideBanner(box);
         if (granted) loadAnalytics();
         else if (loaded) { clearAnalyticsCookies(); location.reload(); }
         else clearAnalyticsCookies();

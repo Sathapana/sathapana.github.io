@@ -119,3 +119,32 @@ tr.ext td { color: var(--text-dim); font-style: italic; }
   .fig-frame { padding: 6px; }
   th, td { padding: 8px 10px; }
 }
+
+/* Figure lightbox (assets/js/ui.js, mouse only). A modal, so it scales from the centre. */
+.lightbox {
+  max-width: min(1400px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fcfcfa;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+  cursor: zoom-out;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 82px); width: auto; height: auto; margin: 0 auto; }
+.lightbox::backdrop { background: rgba(13, 17, 23, 0.6); backdrop-filter: blur(2px); transition: opacity 220ms ease; }
+@starting-style {
+  .lightbox[open] { opacity: 0; transform: scale(0.96); }
+  .lightbox[open]::backdrop { opacity: 0; }
+}
+.lightbox.is-leaving { opacity: 0; transform: scale(0.98); transition-duration: 150ms; }
+.lightbox.is-leaving::backdrop { opacity: 0; transition-duration: 150ms; }
+.lightbox-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, 0.9); color: #1b1f24; border-color: #dde1e6; }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox, .lightbox.is-leaving { transform: none; }
+  @starting-style { .lightbox[open] { transform: none; } }
+}
