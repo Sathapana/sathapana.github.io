@@ -49,6 +49,9 @@
     try {
       var l = localStorage.getItem("lang");
       if (l === "fr" || (!l && (navigator.language || "").toLowerCase().startsWith("fr"))) location.replace("fr/" + location.hash);
+      // The hero spectrum animates once per session (skipped when redirecting, so fr/ still plays it).
+      else if (sessionStorage.getItem("traced")) document.documentElement.classList.add("traced");
+      else sessionStorage.setItem("traced", "1");
     } catch (e) {}
   </script>
   <script src="assets/js/consent.js" defer></script>
@@ -85,6 +88,7 @@
       <p class="location mono"><span class="dim">#</span> <span>Paris, Île-de-France, France</span></p>
       <div class="cta">
         <a class="btn btn-primary" href="mailto:sathapana.chawananon@gmail.com">Email me</a>
+        <button class="btn btn-copy" type="button" data-copy="sathapana.chawananon@gmail.com"><span class="copy-labels" aria-live="polite"><span class="copy-idle">Copy email</span><span class="copy-done" aria-hidden="true">Copied ✓</span></span></button>
         <a class="btn" href="https://www.linkedin.com/in/sathapana-chawananon" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Sathapana" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -413,6 +417,7 @@
       <p class="contact-text">Open to Data Scientist positions (permanent or fixed-term) in Paris / Île-de-France, in pharma, materials, energy or environment.</p>
       <div class="cta">
         <a class="btn btn-primary mono" href="mailto:sathapana.chawananon@gmail.com">sathapana.chawananon@gmail.com</a>
+        <button class="btn btn-copy" type="button" data-copy="sathapana.chawananon@gmail.com"><span class="copy-labels" aria-live="polite"><span class="copy-idle">Copy email</span><span class="copy-done" aria-hidden="true">Copied ✓</span></span></button>
         <a class="btn" href="https://www.linkedin.com/in/sathapana-chawananon" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Sathapana" target="_blank" rel="noopener">GitHub</a>
       </div>

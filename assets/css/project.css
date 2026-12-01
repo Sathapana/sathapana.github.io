@@ -120,7 +120,9 @@ tr.ext td { color: var(--text-dim); font-style: italic; }
   th, td { padding: 8px 10px; }
 }
 
-/* Figure lightbox (assets/js/ui.js, mouse only). A modal, so it scales from the centre. */
+/* Figure lightbox (assets/js/ui.js, mouse only). It grows from, and shrinks back to, the clicked
+   figure: ui.js sets transform-origin to the thumbnail's centre. The page behind does not scroll. */
+html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .lightbox {
   max-width: min(1400px, calc(100vw - 48px));
   max-height: calc(100vh - 48px);
@@ -141,7 +143,7 @@ tr.ext td { color: var(--text-dim); font-style: italic; }
   .lightbox[open] { opacity: 0; transform: scale(0.96); }
   .lightbox[open]::backdrop { opacity: 0; }
 }
-.lightbox.is-leaving { opacity: 0; transform: scale(0.98); transition-duration: 150ms; }
+.lightbox.is-leaving { opacity: 0; transform: scale(0.96); transition-duration: 150ms; }
 .lightbox.is-leaving::backdrop { opacity: 0; transition-duration: 150ms; }
 .lightbox-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, 0.9); color: #1b1f24; border-color: #dde1e6; }
 @media (prefers-reduced-motion: reduce) {

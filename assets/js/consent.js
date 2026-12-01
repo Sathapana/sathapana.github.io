@@ -49,15 +49,17 @@
     box.removeAttribute("id");
     box.classList.add("is-leaving");
     var done = function () { box.remove(); };
-    box.addEventListener("transitionend", done, { once: true });
+    // transitionend bubbles: ignore the buttons' own press transitions.
+    box.addEventListener("transitionend", function (event) { if (event.target === box) done(); });
     setTimeout(done, 300);
   }
 
-  function showBanner() {
+  // auto: shown on page load, so it waits for the hero to settle; the footer button shows it at once.
+  function showBanner(auto) {
     if (document.getElementById("consent")) return;
     var box = document.createElement("div");
     box.id = "consent";
-    box.className = "consent";
+    box.className = auto === true ? "consent is-auto" : "consent";
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", t.settings);
     var p = document.createElement("p");
@@ -99,7 +101,7 @@
 
   function init() {
     addSettingsButton();
-    if (!get()) showBanner();
+    if (!get()) showBanner(true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
