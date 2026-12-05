@@ -417,6 +417,11 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .psi dt:not(:last-of-type), .psi dd:not(:last-of-type) { display: none; }
   .psi dt:last-of-type { display: none; }
   .keywords { margin-top: 2pt; font-size: 8.5pt; }
+  /* Hobby projects (text entries) print as one line: title, meta, URL. */
+  .entry.text .psi, .entry.text .keywords { display: none; }
+  .entry.text .meta { display: inline; margin-right: 6pt; }
+  .entry.text .cv-url { display: inline; }
+  .entry.text { padding: 2pt 0; }
   .cv-url { font-family: var(--sans); font-size: 8.5pt; color: var(--trace); margin: 0 0 2pt; }
   .position { grid-template-columns: 9.5em minmax(0, 1fr); gap: 0 14pt; padding: 4pt 0; break-inside: avoid; }
   .when { font-size: 8.5pt; padding-top: 1pt; }
