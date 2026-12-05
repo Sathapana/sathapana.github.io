@@ -1,14 +1,14 @@
 // Page content is static HTML: English in index.html, French in fr/index.html.
-// This script only handles the theme, the language preference, the nav highlight and the year.
+// This script handles the theme, the language preference, the nav highlight, the year,
+// the CV (the page's print stylesheet turns it into a CV) and Fig. 1's line list.
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ } }
 };
 
 function currentTheme() {
-  const set = document.documentElement.dataset.theme;
-  if (set) return set;
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  // Light (the printed plate) unless the visitor chose the dark negative plate.
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 // On phones the nav links scroll sideways in one row: keep the active one in view.
@@ -39,6 +39,40 @@ function initNavHighlight() {
   });
 }
 
+// Fig. 1: hovering or focusing an entry of the line list fills its component under the
+// envelope, and hovering a component lights its entry. Pure decoration of the static figure.
+function initLineList() {
+  const svgs = [...document.querySelectorAll(".spectrum")]; // wide and phone versions
+  const list = document.querySelector(".lines");
+  if (!svgs.length || !list) return;
+  const select = n => {
+    svgs.forEach(svg => {
+      svg.classList.toggle("focus", n != null);
+      svg.querySelectorAll("[data-n]").forEach(el => el.classList.toggle("on", el.dataset.n === n));
+    });
+    list.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.n === n));
+  };
+  list.querySelectorAll("a").forEach(a => {
+    a.addEventListener("pointerenter", () => select(a.dataset.n));
+    a.addEventListener("focus", () => select(a.dataset.n));
+    a.addEventListener("pointerleave", () => select(null));
+    a.addEventListener("blur", () => select(null));
+  });
+  svgs.forEach(svg => svg.querySelectorAll(".asg").forEach(g => {
+    g.addEventListener("pointerenter", () => select(g.dataset.n));
+    g.addEventListener("pointerleave", () => select(null));
+  }));
+}
+
+// CV: the print stylesheet lays the page out as a CV; name the PDF after it.
+function initCv() {
+  const title = document.title;
+  const cvTitle = document.documentElement.lang === "fr" ? "CV Sathapana Chawananon" : "Sathapana Chawananon CV";
+  window.addEventListener("beforeprint", () => { document.title = cvTitle; });
+  window.addEventListener("afterprint", () => { document.title = title; });
+  document.querySelectorAll("[data-print]").forEach(btn => btn.addEventListener("click", () => window.print()));
+}
+
 // The toggle is a plain link to the other language's page; remember the choice so index.html can redirect.
 document.getElementById("lang-toggle").addEventListener("click", event => {
   storage.set("lang", event.currentTarget.hreflang);
@@ -52,3 +86,5 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 initNavHighlight();
+initLineList();
+initCv();
