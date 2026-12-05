@@ -54,7 +54,7 @@
     setTimeout(done, 300);
   }
 
-  // auto: shown on page load, so it waits for the hero to settle; the footer button shows it at once.
+  // auto: shown on first scroll; the footer button shows it at once.
   function showBanner(auto) {
     if (document.getElementById("consent")) return;
     var box = document.createElement("div");
@@ -87,11 +87,11 @@
   }
 
   function addSettingsButton() {
-    var footer = document.querySelector("footer");
+    var footer = document.querySelector("footer .wrap") || document.querySelector("footer");
     if (!footer) return;
     var btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "consent-link mono";
+    btn.className = "consent-link";
     btn.textContent = t.settings;
     btn.addEventListener("click", showBanner);
     footer.appendChild(btn);
@@ -99,9 +99,19 @@
 
   if (get() === "granted") loadAnalytics();
 
+  // First visit: the banner waits until the visitor scrolls past the first screen, so it never
+  // covers the opening figure. Nothing is loaded before consent either way.
   function init() {
     addSettingsButton();
-    if (!get()) showBanner(true);
+    if (get()) return;
+    var past = function () { return window.scrollY > window.innerHeight * 0.4; };
+    if (past()) { showBanner(true); return; }
+    var onScroll = function () {
+      if (!past()) return;
+      window.removeEventListener("scroll", onScroll);
+      showBanner(true);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

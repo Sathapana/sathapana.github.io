@@ -50,7 +50,7 @@
     dialog.setAttribute("aria-label", "Enlarged figure");
     var close = document.createElement("button");
     close.type = "button";
-    close.className = "lightbox-close toggle";
+    close.className = "lightbox-close";
     close.setAttribute("aria-label", "Close");
     close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     img = document.createElement("img");

@@ -1,152 +1,88 @@
-/* Case-study pages (projects/<slug>/). Builds on style.css tokens. */
+/* Case-study pages (projects/<slug>/). Builds on style.css: same paper, inks and plates. */
 
-.case-hero { padding-top: 72px; padding-bottom: 8px; }
-.case-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
-.back { display: inline-block; margin-bottom: 20px; color: var(--text-dim); font-size: 14px; }
-.back:hover { color: var(--text); text-decoration: none; }
-.lede { max-width: 720px; font-size: 1.15rem; color: var(--text); margin: 20px 0 0; }
-.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--text-dim); font-size: 13px; }
-.facts li::before { content: "# "; color: var(--accent); }
+body { counter-reset: fig; }
 
-.prose { max-width: 760px; }
+/* Title plate */
+.case-hero { padding-top: clamp(36px, 6vw, 72px); }
+.back { display: inline-block; margin-bottom: 22px; font-family: var(--sans); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.back:hover { color: var(--red); }
+.case-hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; max-width: 16ch; }
+.headline { font-family: var(--sans); font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 600; color: var(--ink-2); margin: 16px 0 0; }
+.lede { max-width: 40em; font-size: 1.25rem; line-height: 1.5; margin: 22px 0 0; }
+/* Facts: a ruled strip of measured quantities */
+.facts { display: flex; flex-wrap: wrap; margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); font-family: var(--sans); font-size: 0.875rem; font-weight: 600; }
+.facts li { padding: 10px 20px 10px 0; margin-right: 20px; border-right: 1px solid var(--hair); }
+.facts li:last-child { border-right: 0; margin-right: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.cta .btn { min-height: 42px; padding: 0 16px; font-size: 0.9375rem; }
+
+/* Reading */
+.prose { max-width: 42em; }
 .prose p, .prose ul, .prose ol { margin: 0 0 16px; }
 .prose li { margin-bottom: 6px; }
-.prose strong { color: var(--text); }
-.prose h3 { margin: 32px 0 12px; font-size: 1.05rem; font-weight: 600; }
-.muted { color: var(--text-dim); }
+.prose li::marker { color: var(--red); }
+.prose h3, .subtitle { font-family: var(--sans); font-size: 1.25rem; font-weight: 750; letter-spacing: -0.01em; margin: 44px 0 14px; }
+.plate-head + .subtitle { margin-top: 0; }
+.muted { color: var(--ink-2); }
+em { font-style: italic; }
 
-code, .math {
-  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 0.88em;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--accent-soft);
-  color: var(--text);
-}
-.math-block {
-  display: block;
-  margin: 0 0 16px;
-  padding: 12px 16px;
-  border-left: 2px solid var(--accent);
-  background: var(--bg-elev);
-  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  font-size: 14px;
-  overflow-x: auto;
-}
+code, .math { font-family: var(--code); font-size: 0.84em; padding: 1px 5px; background: var(--paper-2); color: var(--ink); }
+.math-block { display: block; margin: 0 0 18px; padding: 12px 16px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); background: var(--paper-2); font-family: var(--code); font-size: 0.875rem; overflow-x: auto; }
 
-/* Key-result tiles */
-.case-psi { margin: 0 0 16px; max-width: none; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-.tile { display: flex; flex-direction: column; gap: 6px; }
-.tile-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; }
-.tile-value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--text); }
-.tile-value.good { color: var(--accent); }
-.tile-note { font-size: 14px; color: var(--text-dim); margin: 0; }
+/* Key results: a ruled table, one row per result (label · value · note) */
+.case-psi { margin: 0 0 32px; max-width: 62em; }
+.tiles { border-top: 2px solid var(--ink); }
+.tile { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: 4px 28px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.tile-label { font-family: var(--sans); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.tile-value { font-family: var(--sans); font-size: 1.0625rem; font-weight: 750; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tile-value.good { color: var(--trace); }
+.tile-note { font-size: 1rem; line-height: 1.45; color: var(--ink-2); margin: 0; }
+@media (max-width: 860px) { .tile { grid-template-columns: minmax(0, 1fr); } }
 
-/* Two-column definitions */
-.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 0 20px; }
-.defs .card p { margin: 0; color: var(--text-dim); font-size: 15px; }
-.defs .card h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
-.tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 4px; font-size: 11px; color: var(--text-dim); vertical-align: middle; font-weight: 400; }
+/* Definitions side by side */
+.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; margin: 0 0 24px; }
+.def { border-top: 1px solid var(--ink); padding: 12px 0 8px; }
+.def h3 { font-family: var(--sans); font-size: 1rem; font-weight: 750; margin: 0 0 6px; }
+.def p { margin: 0; color: var(--ink-2); font-size: 1rem; }
+.tag { display: inline-block; margin-left: 6px; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; color: var(--red); vertical-align: 0.1em; }
 
-/* Figures: matplotlib PNGs have an off-white background, so frame them in a matching panel. */
-figure { margin: 8px 0 28px; }
-.fig-frame {
-  background: #fcfcfa;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-  overflow: hidden;
-}
+/* Figures: numbered plates. The PNGs have an off-white ground, so they sit on a matching mat. */
+figure { margin: 12px 0 36px; counter-increment: fig; }
+.fig-frame { background: #fcfcfa; border: 1px solid var(--hair); padding: 12px; overflow: hidden; }
 .fig-frame img { display: block; width: 100%; height: auto; }
-/* Each figure links to its full-size PNG, so it can be zoomed (most are too dense to read on a phone). */
-.fig-zoom { display: block; position: relative; cursor: zoom-in; }
-.fig-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-@media (hover: none) {
-  .fig-zoom::after {
-    content: "tap to enlarge";
-    position: absolute; right: 0; bottom: 0;
-    padding: 2px 8px; border-radius: 4px;
-    background: rgba(27, 31, 36, 0.72); color: #fff;
-    font: 11px "JetBrains Mono", ui-monospace, Consolas, monospace;
-  }
-}
-figcaption { margin-top: 10px; font-size: 14px; color: var(--text-dim); max-width: 760px; }
+figure > figcaption { margin-top: 10px; }
+figure > figcaption::before { content: "Fig. " counter(fig); font-weight: 750; color: var(--ink); margin-right: 0.45em; }
 
-/* Tables scroll inside their wrapper, never the page. */
-.table-wrap { overflow-x: auto; margin: 0 0 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
-th { font-weight: 600; color: var(--text-dim); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+/* Tables: ruled, scroll inside their wrapper, never the page */
+.table-wrap { overflow-x: auto; margin: 0 0 28px; padding: 6px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.875rem; }
+th, td { padding: 9px 16px 9px 0; text-align: left; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+th { font-weight: 700; color: var(--ink-2); font-size: 0.8125rem; }
 tbody tr:last-child td { border-bottom: 0; }
-/* Tables with long text cells wrap instead of scrolling (e.g. findings → plan). */
 table.wrap th, table.wrap td { white-space: normal; vertical-align: top; }
 table.wrap td:not(.num) { min-width: 120px; }
-td.num { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 13px; }
-tr.sel td:first-child { font-weight: 600; }
-tr.ext td { color: var(--text-dim); font-style: italic; }
-.yes { color: var(--accent); font-weight: 600; }
-.no { color: #e5534b; font-weight: 600; }
-:root[data-theme="light"] .no { color: #cf222e; }
-@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .no { color: #cf222e; } }
+td.num { font-variant-numeric: tabular-nums; }
+tr.sel td { background: var(--trace-soft); }
+tr.sel td:first-child { font-weight: 700; }
+tr.ext td { color: var(--ink-2); font-style: italic; }
+.yes { color: var(--trace); font-weight: 700; }
+.no { color: var(--red); font-weight: 700; }
 
-/* Callout */
-.callout {
-  margin: 0 0 24px;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-2);
-  border-radius: 8px;
-  background: var(--bg-elev);
-  max-width: 760px;
-}
+/* Callout: a ruled note */
+.callout { margin: 0 0 28px; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); max-width: 42em; }
 .callout p { margin: 0; }
 
-/* Numbered takeaways */
+/* Numbered takeaways: the numbers are the order of the argument */
 .takeaways { counter-reset: t; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-.takeaways li { counter-increment: t; position: relative; padding-left: 44px; }
-.takeaways li::before {
-  content: counter(t, decimal-leading-zero);
-  position: absolute; left: 0; top: 1px;
-  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  color: var(--accent); font-size: 14px;
-}
+.takeaways li { counter-increment: t; position: relative; padding-left: 2.4em; }
+.takeaways li::before { content: counter(t); position: absolute; left: 0; top: 0; font-family: var(--sans); font-weight: 800; color: var(--red); }
 
-.case-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+/* Toolkit: a keyword line */
+.chips { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.7; color: var(--ink-2); max-width: 52em; }
+.chips li { display: inline; }
+.chips li + li::before { content: " · "; color: var(--hair); }
 
-@media (max-width: 760px) {
-  .case-hero { padding-top: 40px; }
+@media (max-width: 860px) {
   .fig-frame { padding: 6px; }
-  th, td { padding: 8px 10px; }
-}
-
-/* Figure lightbox (assets/js/ui.js, mouse only). It grows from, and shrinks back to, the clicked
-   figure: ui.js sets transform-origin to the thumbnail's centre. The page behind does not scroll. */
-html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
-.lightbox {
-  max-width: min(1400px, calc(100vw - 48px));
-  max-height: calc(100vh - 48px);
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fcfcfa;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
-  overflow: auto;
-  cursor: zoom-out;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
-}
-.lightbox img { display: block; max-width: 100%; max-height: calc(100vh - 82px); width: auto; height: auto; margin: 0 auto; }
-.lightbox::backdrop { background: rgba(13, 17, 23, 0.6); backdrop-filter: blur(2px); transition: opacity 220ms ease; }
-@starting-style {
-  .lightbox[open] { opacity: 0; transform: scale(0.96); }
-  .lightbox[open]::backdrop { opacity: 0; }
-}
-.lightbox.is-leaving { opacity: 0; transform: scale(0.96); transition-duration: 150ms; }
-.lightbox.is-leaving::backdrop { opacity: 0; transition-duration: 150ms; }
-.lightbox-close { position: absolute; top: 8px; right: 8px; background: rgba(255, 255, 255, 0.9); color: #1b1f24; border-color: #dde1e6; }
-@media (prefers-reduced-motion: reduce) {
-  .lightbox, .lightbox.is-leaving { transform: none; }
-  @starting-style { .lightbox[open] { transform: none; } }
+  .facts li { border-right: 0; padding-right: 0; }
 }

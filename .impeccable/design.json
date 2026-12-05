@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "title": "Design System: Sathapana Chawananon, Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Coated White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#26272a",
+          "#3d3f44",
+          "#5a5d64",
+          "#7b7f87",
+          "#a0a4ab",
+          "#c6c9ce",
+          "#e8e9ec",
+          "#ffffff"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Pale Plate Grey",
+        "canonical": "#f3f4f6",
+        "tonalRamp": [
+          "#24262a",
+          "#3a3d43",
+          "#575b62",
+          "#787c84",
+          "#9ea2a9",
+          "#c4c7cc",
+          "#e1e3e6",
+          "#f3f4f6"
+        ]
+      },
+      "figure-mat": {
+        "role": "neutral",
+        "displayName": "Figure Mat",
+        "canonical": "#fcfcfa",
+        "tonalRamp": [
+          "#272724",
+          "#3e3e3a",
+          "#5c5c56",
+          "#7d7d76",
+          "#a2a29b",
+          "#c8c8c2",
+          "#e9e9e5",
+          "#fcfcfa"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#111214",
+        "tonalRamp": [
+          "#111214",
+          "#24262a",
+          "#3a3d43",
+          "#555961",
+          "#767a82",
+          "#9a9ea6",
+          "#c2c5ca",
+          "#eceef2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#4b4f58",
+        "tonalRamp": [
+          "#17181b",
+          "#2a2c31",
+          "#3c3f46",
+          "#4b4f58",
+          "#6c717b",
+          "#9297a0",
+          "#bdc0c6",
+          "#e6e7ea"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d5d8dd",
+        "tonalRamp": [
+          "#22242a",
+          "#383b42",
+          "#555961",
+          "#767a83",
+          "#9a9ea6",
+          "#bdc0c6",
+          "#d5d8dd",
+          "#eef0f2"
+        ]
+      },
+      "trace": {
+        "role": "secondary",
+        "displayName": "Spectrum Blue",
+        "canonical": "#2a4d8f",
+        "tonalRamp": [
+          "#0f1c36",
+          "#1a3060",
+          "#2a4d8f",
+          "#4467ab",
+          "#6788c6",
+          "#93b2ff",
+          "#c3d3f5",
+          "#eaf0fc"
+        ]
+      },
+      "trace-soft": {
+        "role": "secondary",
+        "displayName": "Trace Wash",
+        "canonical": "rgba(42, 77, 143, 0.14)"
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Assignment Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#3d0610",
+          "#6b0a1b",
+          "#9a0d24",
+          "#c8102e",
+          "#e23a52",
+          "#ff5c70",
+          "#ffa3ae",
+          "#ffe5e8"
+        ]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Red Selection",
+        "canonical": "rgba(200, 16, 46, 0.16)"
+      },
+      "negative-paper": {
+        "role": "neutral",
+        "displayName": "Black Glass",
+        "canonical": "#0b0c0f"
+      },
+      "negative-paper-2": {
+        "role": "neutral",
+        "displayName": "Black Glass Raised",
+        "canonical": "#17191e"
+      },
+      "negative-ink": {
+        "role": "neutral",
+        "displayName": "White Line",
+        "canonical": "#eceef2"
+      },
+      "negative-ink-2": {
+        "role": "neutral",
+        "displayName": "Grey Line",
+        "canonical": "#a5aab4"
+      },
+      "negative-hair": {
+        "role": "neutral",
+        "displayName": "Negative Hairline",
+        "canonical": "#2c3038"
+      },
+      "negative-trace": {
+        "role": "secondary",
+        "displayName": "Negative Spectrum Blue",
+        "canonical": "#93b2ff"
+      },
+      "negative-red": {
+        "role": "primary",
+        "displayName": "Negative Assignment Red",
+        "canonical": "#ff5c70"
+      },
+      "on-red": {
+        "role": "neutral",
+        "displayName": "On-Red",
+        "canonical": "#ffffff"
+      },
+      "negative-on-red": {
+        "role": "neutral",
+        "displayName": "Negative On-Red",
+        "canonical": "#0b0c0f"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the title plate; case-study titles and the 404 numeral at their own clamps."
+      },
+      "headline": {
+        "displayName": "Plate heading",
+        "purpose": "Section (plate) headings, paired with a right-aligned folio over a 2px ink rule."
+      },
+      "title": {
+        "displayName": "Entry title",
+        "purpose": "Project entry titles; position, sub-section and index headings step down from it."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Pitch, plate leads and case-study ledes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text in the serif."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions, meta, folios, facts, table text; every label is sans, sentence case."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code, math and math blocks on pale plate grey."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lightbox-lift",
+        "value": "0 24px 64px rgba(0, 0, 0, 0.32)",
+        "purpose": "Full-size figure dialog over a rgba(11, 12, 15, 0.62) backdrop."
+      },
+      {
+        "name": "docked-strip",
+        "value": "0 -6px 20px rgba(0, 0, 0, 0.06)",
+        "purpose": "Consent strip docked to the bottom edge."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default easing: nav underline (240ms), title underline (260ms), press nudge (120ms), copy swap (200ms), overlays (220-250ms)."
+      },
+      {
+        "name": "color-change",
+        "value": "160ms ease",
+        "purpose": "Background, colour and border changes on actions, tools, links and mats."
+      },
+      {
+        "name": "trace-draw",
+        "value": "1800ms cubic-bezier(0.45, 0, 0.2, 1) 200ms",
+        "purpose": "Fig. 1 trace draws once per session; assignments settle 500ms from 900ms with a 70ms stagger."
+      },
+      {
+        "name": "leave",
+        "value": "150ms",
+        "purpose": "Exit duration for the lightbox and consent strip."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "index-two-col",
+        "value": "1020px"
+      },
+      {
+        "name": "single-column",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "print",
+        "value": "A4, 13mm 14mm 14mm margins, 9pt base"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action box",
+      "kind": "button",
+      "refersTo": "act-primary",
+      "description": "The one filled action on a plate (Email me); ink fill, red on hover.",
+      "html": "<a class=\"ds-act ds-act-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\"/><path d=\"M3 6l9 7 9-7\"/></svg>Email me</a>",
+      "css": ".ds-act { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; font: 600 0.9375rem/1 var(--sans, 'Libre Franklin', sans-serif); color: var(--ink, #111214); background: var(--paper, #fff); border: 1px solid var(--ink, #111214); border-radius: 0; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-act svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .ds-act-primary { background: var(--ink, #111214); color: var(--paper, #fff); } .ds-act-primary:hover { background: var(--red, #c8102e); border-color: var(--red, #c8102e); color: var(--on-red, #fff); } .ds-act:active { transform: translateY(1px); } .ds-act:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Action box",
+      "kind": "button",
+      "refersTo": "act",
+      "description": "Secondary actions (Copy email, Save CV as PDF, LinkedIn, GitHub); inverts to ink on hover.",
+      "html": "<button class=\"ds-act\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 9V4h10v5M7 17H4v-7h16v7h-3\"/><rect x=\"7\" y=\"14\" width=\"10\" height=\"6\"/></svg>Save CV as PDF</button>",
+      "css": ".ds-act { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; font: 600 0.9375rem/1 var(--sans, 'Libre Franklin', sans-serif); color: var(--ink, #111214); background: var(--paper, #fff); border: 1px solid var(--ink, #111214); border-radius: 0; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-act svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .ds-act:hover { background: var(--ink, #111214); color: var(--paper, #fff); } .ds-act:active { transform: translateY(1px); } .ds-act:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Running head",
+      "kind": "nav",
+      "refersTo": "tool",
+      "description": "Sticky folio, section links with a red scaling underline, and square tools (CV, FR, theme).",
+      "html": "<header class=\"ds-runhead\"><a class=\"ds-folio\" href=\"#\">Sathapana Chawananon <span>· Data Scientist</span></a><ul class=\"ds-nav\"><li><a class=\"active\" href=\"#\">Projects</a></li><li><a href=\"#\">Experience</a></li><li><a href=\"#\">Contact</a></li></ul><div class=\"ds-tools\"><button class=\"ds-tool\" type=\"button\">CV</button><a class=\"ds-tool\" href=\"#\">FR</a><button class=\"ds-tool\" type=\"button\" aria-label=\"Toggle colour theme\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/></svg></button></div></header>",
+      "css": ".ds-runhead { display: flex; align-items: center; gap: 28px; min-height: 60px; padding: 0 16px; background: var(--paper, #fff); border-bottom: 2px solid var(--ink, #111214); font-family: var(--sans, 'Libre Franklin', sans-serif); } .ds-folio { font-size: 0.875rem; font-weight: 700; color: var(--ink, #111214); text-decoration: none; white-space: nowrap; } .ds-folio span { font-weight: 450; color: var(--ink-2, #4b4f58); } .ds-folio:hover { color: var(--red, #c8102e); } .ds-nav { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; } .ds-nav a { position: relative; color: var(--ink-2, #4b4f58); font-size: 0.9375rem; font-weight: 500; text-decoration: none; padding: 6px 0; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red, #c8102e); transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav a:hover, .ds-nav a.active { color: var(--ink, #111214); } .ds-nav a.active::after, .ds-nav a:hover::after { transform: scaleX(1); } .ds-tools { display: flex; gap: 6px; } .ds-tool { display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 34px; padding: 0 10px; font: 600 0.8125rem/1 var(--sans, 'Libre Franklin', sans-serif); letter-spacing: 0.02em; color: var(--ink, #111214); background: none; border: 1px solid var(--hair, #d5d8dd); border-radius: 0; cursor: pointer; text-decoration: none; transition: border-color 160ms ease; } .ds-tool:hover { border-color: var(--ink, #111214); } .ds-tool:focus-visible, .ds-nav a:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; } .ds-tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }"
+    },
+    {
+      "name": "Plate head",
+      "kind": "custom",
+      "description": "Section opener: 2px ink rule, heading left, folio right on a shared baseline.",
+      "html": "<div class=\"ds-plate-head\"><h2>Selected projects</h2><span class=\"ds-pl\">Plate II</span></div>",
+      "css": ".ds-plate-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 2px solid var(--ink, #111214); padding-top: 12px; } .ds-plate-head h2 { margin: 0; font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; color: var(--ink, #111214); } .ds-pl { font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--ink-2, #4b4f58); white-space: nowrap; }"
+    },
+    {
+      "name": "Line list",
+      "kind": "custom",
+      "description": "Fig. 1's legend: numbered ruled entries with red numerals; hover or the 'on' state turns the entry red and fills its spectrum component.",
+      "html": "<ul class=\"ds-lines\"><li><a href=\"#\"><span class=\"n\">5</span><span>PhD research, MONARIS</span><span class=\"d\">2020–2023</span></a></li><li><a class=\"on\" href=\"#\"><span class=\"n\">9</span><span>AI developer, DILA</span><span class=\"d\">2025–</span></a></li></ul>",
+      "css": ".ds-lines { list-style: none; margin: 0; padding: 0; font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.875rem; line-height: 1.35; max-width: 360px; } .ds-lines li { border-top: 1px solid var(--hair, #d5d8dd); } .ds-lines a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: 8px; padding: 7px 0; color: var(--ink, #111214); text-decoration: none; transition: color 160ms ease; } .ds-lines a:hover, .ds-lines a.on { color: var(--red, #c8102e); } .ds-lines a:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; } .ds-lines .n { color: var(--red, #c8102e); font-weight: 800; } .ds-lines .d { color: var(--ink-2, #4b4f58); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Key results table",
+      "kind": "custom",
+      "description": "Case-study results as ruled rows of label, value and note, opened by a 2px ink rule.",
+      "html": "<div class=\"ds-tiles\"><div class=\"ds-tile\"><span class=\"ds-tile-label\">Detection rate</span><span class=\"ds-tile-value good\">0.91</span><p class=\"ds-tile-note\">On held-out injected faults.</p></div><div class=\"ds-tile\"><span class=\"ds-tile-label\">False alarms</span><span class=\"ds-tile-value\">2 per week</span><p class=\"ds-tile-note\">Calibrated on the deployment split.</p></div></div>",
+      "css": ".ds-tiles { border-top: 2px solid var(--ink, #111214); max-width: 62em; } .ds-tile { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr); gap: 4px 28px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--hair, #d5d8dd); } .ds-tile-label { font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.875rem; font-weight: 600; color: var(--ink-2, #4b4f58); } .ds-tile-value { font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 1.0625rem; font-weight: 750; line-height: 1.3; color: var(--ink, #111214); font-variant-numeric: tabular-nums; } .ds-tile-value.good { color: var(--trace, #2a4d8f); } .ds-tile-note { margin: 0; font-family: var(--serif, 'Source Serif 4', serif); font-size: 1rem; line-height: 1.45; color: var(--ink-2, #4b4f58); }"
+    },
+    {
+      "name": "Numbered figure",
+      "kind": "card",
+      "refersTo": "figure-mat",
+      "description": "Raster figure on the light mat with a hairline border and a 'Fig. n' caption.",
+      "html": "<figure class=\"ds-fig\"><a class=\"ds-fig-frame\" href=\"#\"><svg viewBox=\"0 0 240 90\" aria-hidden=\"true\"><path d=\"M4 80 H70 L90 74 L110 18 L130 74 L150 80 H236\" fill=\"none\" stroke=\"#2a4d8f\" stroke-width=\"2\"/><path d=\"M110 4 V12\" stroke=\"#c8102e\" stroke-width=\"2\"/></svg></a><figcaption><b>Fig. 3</b>Training, calibration and test windows on one timeline.</figcaption></figure>",
+      "css": ".ds-fig { margin: 0; max-width: 420px; } .ds-fig-frame { display: block; background: #fcfcfa; border: 1px solid var(--hair, #d5d8dd); padding: 12px; cursor: zoom-in; transition: border-color 160ms ease; } .ds-fig-frame:hover { border-color: var(--ink, #111214); } .ds-fig-frame:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; } .ds-fig-frame svg { display: block; width: 100%; height: auto; } .ds-fig figcaption { margin-top: 10px; font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.875rem; line-height: 1.5; color: var(--ink-2, #4b4f58); } .ds-fig figcaption b { color: var(--ink, #111214); font-weight: 750; margin-right: 0.45em; }"
+    },
+    {
+      "name": "Problem / Solution / Impact",
+      "kind": "custom",
+      "description": "Project summary as a ruled definition list; the Impact row label is red and its figures are sans tabular.",
+      "html": "<dl class=\"ds-psi\"><dt>Problem</dt><dd>Sensor faults hide inside normal greenhouse cycles.</dd><dt>Impact</dt><dd><strong>0.91</strong> detection at a fixed false-alarm budget.</dd></dl>",
+      "css": ".ds-psi { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); margin: 0; max-width: 560px; font-family: var(--serif, 'Source Serif 4', serif); font-size: 1.0625rem; line-height: 1.5; color: var(--ink, #111214); } .ds-psi dt { font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.8125rem; font-weight: 700; color: var(--ink-2, #4b4f58); padding: 10px 0; border-top: 1px solid var(--hair, #d5d8dd); line-height: 1.6; } .ds-psi dd { margin: 0; padding: 8px 0 10px; border-top: 1px solid var(--hair, #d5d8dd); } .ds-psi dt:last-of-type { color: var(--red, #c8102e); } .ds-psi dd:last-of-type strong { font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 750; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Consent strip",
+      "kind": "custom",
+      "description": "Docked bottom strip with a 1px ink top rule; appears after scrolling past 0.4 of the viewport on a first visit, at once from the footer link; compact under 560px.",
+      "html": "<div class=\"ds-consent\"><p>This site uses Google Analytics only if you agree.</p><div class=\"ds-consent-actions\"><button class=\"ds-btn\" type=\"button\">Decline</button><button class=\"ds-btn ds-btn-primary\" type=\"button\">Accept</button></div></div>",
+      "css": ".ds-consent { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding: 12px 20px; background: var(--paper, #fff); border-top: 1px solid var(--ink, #111214); box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06); font-family: var(--sans, 'Libre Franklin', sans-serif); font-size: 0.875rem; line-height: 1.45; color: var(--ink-2, #4b4f58); } .ds-consent p { margin: 0; flex: 1 1 320px; max-width: 72ch; } .ds-consent-actions { display: flex; gap: 8px; } .ds-btn { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; font: 600 0.875rem/1 var(--sans, 'Libre Franklin', sans-serif); color: var(--ink, #111214); background: var(--paper, #fff); border: 1px solid var(--ink, #111214); border-radius: 0; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 120ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:hover { background: var(--ink, #111214); color: var(--paper, #fff); } .ds-btn-primary { background: var(--ink, #111214); color: var(--paper, #fff); } .ds-btn-primary:hover { background: var(--red, #c8102e); border-color: var(--red, #c8102e); color: var(--on-red, #fff); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--red, #c8102e); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Atlas Plate",
+    "overview": "The site is set like a printed atlas of spectra. Bright coated paper, black ink, thin rules. Every section is a numbered plate with its folio (\"Plate II\" … \"Plate VI\"), every figure carries a \"Fig. n\" caption, and every result is an assigned line with its value. The career itself is drawn as Fig. 1: a single measured spectrum whose bands are positions and whose lines are degrees, with red assignment ticks keyed to a numbered line list beneath it.\n\nDensity is that of a reference book: generous top margins between plates, tight ruled rows inside them. Structure comes from rules, not boxes; a 2px ink rule opens a plate or the page, 1px hairlines separate rows, and nothing is rounded. Colour is spent the way a scientific plate spends it: blue only for measured traces and links, red only for assignments, emphasis and the active state. The dark theme is the negative plate (black glass, white lines), not a separate mood. The world was chosen against the developer-portfolio default it replaced (dark terminal, prompt glyphs, rows of chip-laden cards).\n\nPrint is a first-class medium: the same page, through its print stylesheet, becomes an A4 CV.",
+    "keyCharacteristics": [
+      "White paper, black ink, one trace blue, one assignment red.",
+      "Heavy Libre Franklin for display and labels; Source Serif 4 for reading.",
+      "Ruled, square-cornered, flat; plates open on a 2px ink rule.",
+      "Plate folios and \"Fig. n\" captions number the content.",
+      "Dark theme is the negative plate; print is the CV."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Rule",
+        "body": "Blue means measured or linked; red means assigned, active or emphasised. Neither is decoration, and no third hue enters the interface.",
+        "section": "colors"
+      },
+      {
+        "name": "The On-Red Rule",
+        "body": "Text on a red fill always uses `on-red`, never a hard-coded white or `paper`; the negative plate flips it to black glass so the hover stays legible.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Mat Rule",
+        "body": "Raster figures sit on `figure-mat` with a hairline border in both themes; the negative plate never inverts or darkens a figure.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sans Labels Rule",
+        "body": "Anything that labels, counts or navigates is set in Libre Franklin; anything to be read is serif. Numbers in tables, dates and results use tabular lining figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Labels, folios and table headers are sentence case at their size and weight; nothing in the system is set in tracked capitals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hanging Separator Rule",
+        "body": "A multi-part line such as the role line is built from phrase groups that never break internally above 560px; each \"·\" separator belongs to the group before it, so a wrap leaves the dot hanging at the line end and never starts a line with it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Row Rule",
+        "body": "Lists of facts are ruled rows, never cards: positions, entries, index terms, degrees, results and the line list are separated by 1px hairlines, and a group opens on an ink rule.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "Nothing on the page itself casts a shadow. Only something that floats over the plate (a dialog, a docked strip) may.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every plate with a 2px ink rule and pair its heading with a right-aligned folio.",
+      "**Do** set text on a red fill in `on-red`.",
+      "**Do** use red only for assignments, emphasis, active state and focus (2px outline, 3px offset), and blue only for traces, links and good values.",
+      "**Do** set every label, number and navigation item in Libre Franklin with tabular figures where values align.",
+      "**Do** number figures \"Fig. n\" and caption them with what the encoding means.",
+      "**Do** keep every new surface printable: decide what its print stylesheet hides or reorders.",
+      "**Do** keep motion short and eased with `cubic-bezier(0.23, 1, 0.32, 1)`, and drop transforms under reduced motion."
+    ],
+    "donts": [
+      "**Don't** round corners or add card boxes, chips or pills; use ruled rows and keyword lines separated by middots.",
+      "**Don't** cover the first screen with the consent strip or any other overlay on load.",
+      "**Don't** add shadows to anything that sits on the page.",
+      "**Don't** introduce a third accent hue or decorative gradients.",
+      "**Don't** set labels in tracked capitals or put small labels above headings.",
+      "**Don't** darken or invert raster figures in the negative plate.",
+      "**Don't** bring back terminal styling: dark-first pages, prompt glyphs, monospace display type."
+    ]
+  }
+}
