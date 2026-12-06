@@ -15,6 +15,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sathapana.github.io/"/>
   </url>
   <url>
+    <loc>https://sathapana.github.io/projects/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sathapana.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sathapana.github.io/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sathapana.github.io/projects/"/>
+  </url>
+  <url>
+    <loc>https://sathapana.github.io/fr/projects/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sathapana.github.io/projects/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sathapana.github.io/fr/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sathapana.github.io/projects/"/>
+  </url>
+  <url>
     <loc>https://sathapana.github.io/projects/greenhouse-anomaly-detection/</loc>
     <lastmod>2026-11-25</lastmod>
   </url>

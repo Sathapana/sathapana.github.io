@@ -205,6 +205,17 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .entry:first-of-type { border-top: 0; padding-top: 0; }
 .entry.flip .entry-fig { order: 2; }
 .entry.text { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.plate > .lead { margin-bottom: 28px; }
+.plate-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--ink); }
+.plate-foot p { margin: 0; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); max-width: 56ch; }
+.archive-hero { padding-top: clamp(32px, 4.8vw, 60px); }
+.archive-hero .back { display: inline-block; margin-bottom: 18px; font-family: var(--sans); font-size: 0.875rem; font-weight: 600; color: var(--ink-2); }
+.archive-hero .back:hover { color: var(--red); }
+.archive-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
+.archive-hero .lead { margin-top: 16px; }
+.archive-facts { display: flex; flex-wrap: wrap; margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); font-family: var(--sans); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.archive-facts li { padding: 10px 20px 10px 0; margin-right: 20px; border-right: 1px solid var(--hair); }
+.archive-facts li:last-child { border-right: 0; margin-right: 0; }
 .entry-fig { margin: 0; }
 .entry-fig .mat { display: block; background: #fcfcfa; border: 1px solid var(--hair); padding: 10px; }
 .entry-fig img { display: block; width: 100%; height: auto; }
@@ -261,7 +272,10 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .degrees td.y { width: 9em; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .degrees .note { display: block; font-weight: 450; color: var(--ink-2); font-size: 0.875rem; margin-top: 2px; }
 .degrees .prog { color: var(--red); font-weight: 700; font-size: 0.8125rem; margin-left: 8px; white-space: nowrap; }
+.pubs { font-family: var(--sans); font-size: 0.9375rem; line-height: 1.45; margin: 20px 0 0; color: var(--ink-2); }
+.pubs b { color: var(--ink); font-weight: 700; margin-right: 0.6em; }
 .langs { font-family: var(--sans); font-size: 0.9375rem; margin: 24px 0 0; color: var(--ink-2); }
+.pubs + .langs { margin-top: 8px; }
 .langs b { color: var(--ink); font-weight: 700; margin-right: 0.6em; }
 
 /* Contact: the correspondence plate */
@@ -361,6 +375,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .degrees th, .degrees td { border: 0; padding: 0; width: auto !important; }
   .degrees td.y { grid-row: 1; grid-column: 2; text-align: right; padding-left: 12px; }
   .degrees td.inst { grid-column: 1 / -1; color: var(--ink-2); }
+  .archive-facts li { border-right: 0; padding-right: 0; }
 }
 @media (max-width: 560px) {
   .lines, .index { grid-template-columns: minmax(0, 1fr); }
@@ -439,6 +454,8 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .degrees td.y { text-align: right; padding-right: 0; }
   .degrees td.inst { color: var(--ink-2); }
   .degrees .note { display: inline; margin: 0 0 0 6pt; }
+  .pubs { margin-top: 6pt; font-size: 9pt; }
   .langs { margin-top: 6pt; font-size: 9pt; }
+  .pubs + .langs { margin-top: 3pt; }
   h2, h3 { break-after: avoid; }
 }

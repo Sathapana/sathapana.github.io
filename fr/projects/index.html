@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets · Sathapana Chawananon</title>
+  <meta name="description" content="Catalogue complet des projets de Sathapana Chawananon : études de cas de recherche, bibliothèque Python open source et démos IA en ligne.">
+  <link rel="canonical" href="https://sathapana.github.io/fr/projects/">
+  <link rel="alternate" hreflang="en" href="https://sathapana.github.io/projects/">
+  <link rel="alternate" hreflang="fr" href="https://sathapana.github.io/fr/projects/">
+  <link rel="alternate" hreflang="x-default" href="https://sathapana.github.io/projects/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sathapana Chawananon">
+  <meta property="og:title" content="Projets · Sathapana Chawananon">
+  <meta property="og:description" content="Études de cas de recherche, outils open source et démos IA en ligne de Sathapana Chawananon.">
+  <meta property="og:url" content="https://sathapana.github.io/fr/projects/">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://sathapana.github.io/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sathapana Chawananon, Data Scientist et Ingénieur IA appliquée">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="../../assets/js/consent.js" defer></script>
+  <script src="../../assets/js/ui.js" defer></script>
+</head>
+<body>
+  <header class="runhead">
+    <nav class="wrap" aria-label="Sections">
+      <a class="folio" href="../">Sathapana Chawananon <span>· Projets</span></a>
+      <ul class="nav-links">
+        <li><a href="#selected">Travaux sélectionnés</a></li>
+        <li><a href="#side-projects">Projets personnels</a></li>
+      </ul>
+      <div class="tools">
+        <a class="tool" id="lang-toggle" href="../../projects/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        <button class="tool" id="theme-toggle" type="button" aria-label="Changer de thème de couleur">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="archive-hero wrap" aria-labelledby="projects-title">
+      <a class="back" href="../">← Portfolio</a>
+      <h1 id="projects-title">Projets</h1>
+      <p class="lead">Études de cas de recherche, bibliothèque open source et démos IA en ligne — de la détection d'anomalies boîte blanche et l'analyse de survie jusqu'à l'évaluation statistique de LLM, la génération ancrée et l'IA frugale.</p>
+      <ul class="archive-facts">
+        <li>6 projets</li>
+        <li>2 études de cas</li>
+        <li>1 bibliothèque PyPI</li>
+        <li>3 démos IA en ligne</li>
+      </ul>
+    </section>
+
+    <section id="selected" class="plate wrap" aria-labelledby="selected-h">
+      <header class="plate-head"><h2 id="selected-h">Travaux sélectionnés</h2><span class="pl">Planche I</span></header>
+
+      <article class="entry" id="greenhouse">
+        <figure class="entry-fig">
+          <a class="mat fig-zoom" href="../../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="../../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Nuage de points schématique sur données synthétiques, température de l'air contre humidité, standardisées : un point rouge reste dans les deux plages par variable mais hors de l'ellipse de Mahalanobis."></a>
+          <figcaption><b>Fig. 1</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="../../projects/greenhouse-anomaly-detection/">Anomalies cachées dans le climat d'une serre</a></h3>
+          <p class="meta">Projet de recherche personnel · 2026</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Une panne de capteur ou de régulation peut laisser température, humidité et CO₂ chacun dans sa plage normale alors que leur combinaison est impossible : les alarmes par variable restent muettes.</dd>
+            <dt>Solution</dt>
+            <dd>Un détecteur « boîte blanche », une carte de contrôle MEWMA sur résidus de contexte, qui confronte le climat à ce qu'impliquent lampes, météo et consignes, et désigne la variable responsable de chaque alarme. Retenu parmi 15 détecteurs, avec un protocole figé, sur six compartiments de serre.</dd>
+            <dt>Impact</dt>
+            <dd>Repère les pannes que les alarmes par capteur ne voient pas : <strong>7 pannes réelles sur 7</strong> détectées, la variable responsable désignée dans <strong>91 %</strong> des alarmes. Recalé chaque semaine, il reste à <strong>1,7 %</strong> de fausses alarmes (cible 1 %), contre <strong>41 %</strong> pour un modèle jamais recalé.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Détection d'anomalies · Mahalanobis · MEWMA · Calibration · Explicabilité · Séries temporelles</p>
+          <p class="links"><a class="go" href="../../projects/greenhouse-anomaly-detection/" hreflang="en">Étude de cas (en anglais)</a><a href="https://github.com/Sathapana/Greenhouse_Plant_Growth" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+
+      <article class="entry flip" id="penny">
+        <figure class="entry-fig">
+          <a class="mat fig-zoom" href="../../projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="../../projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Intervalles de la variation de la CVaR 5 % pour six règles d'exclusion, en validation et sur le test final : seules les règles fondées sur le hazard E2 se situent nettement à droite de zéro."></a>
+          <figcaption><b>Fig. 2</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation et sur le test final ; les autres règles, non.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="../../projects/penny-stock-survival/">Risque de krach des penny stocks américaines</a></h3>
+          <p class="meta">Projet de recherche personnel · 2026</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Pour une small cap américaine volatile, un jour donné, quelle est la probabilité d'un krach dans les 20 séances suivantes, et peut-on la prédire mieux qu'une prévision de volatilité ?</dd>
+            <dt>Solution</dt>
+            <dd>Une étude de survie pré-enregistrée sur 590 000 jours-actions : un modèle de hazard en temps discret sur 22 variables figées face à une référence fondée sur la prévision de volatilité, avec validation chronologique et un test final exécuté une seule fois.</dd>
+            <dt>Impact</dt>
+            <dd>Écarter chaque jour les 10 % d'actions que le modèle juge les plus risquées réduit de <strong>3 points</strong> la perte moyenne des 5 % de trades les plus perdants sur le test final. Cela réduit le risque, sans rapporter d'argent.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Analyse de survie · Cox PH · Hazard en temps discret · XGBoost · Calibration · Pré-enregistrement</p>
+          <p class="links"><a class="go" href="../../projects/penny-stock-survival/" hreflang="en">Étude de cas (en anglais)</a><a href="https://github.com/Sathapana/PennyStock_survival" target="_blank" rel="noopener">Code</a></p>
+        </div>
+      </article>
+
+      <article class="entry" id="reliability-lab">
+        <figure class="entry-fig">
+          <div class="mat svg">
+            <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig3-cap">
+              <g class="gridl"><path d="M195.5 20V112M280.5 20V112M365.5 20V112M450.5 20V112"/></g>
+              <rect class="ours" x="390.5" y="34" width="17" height="16"/>
+              <rect class="theirs" x="195.5" y="76" width="170" height="16"/>
+              <path class="nom" d="M407.5 14V116"/>
+              <text class="lbl" x="0" y="47">reliability-lab</text>
+              <text class="lbl" x="0" y="89">KALPHA, 3+ annot.</text>
+              <text x="195.5" y="132" text-anchor="middle">70 %</text><text x="280.5" y="132" text-anchor="middle">80 %</text><text x="365.5" y="132" text-anchor="middle">90 %</text><text x="450.5" y="132" text-anchor="middle">100 %</text>
+              <text x="407.5" y="10" text-anchor="middle">nominal 95 %</text>
+            </svg>
+          </div>
+          <figcaption id="fig3-cap"><b>Fig. 3</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab, 70–90 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab : peut-on se fier à un juge LLM ?</a></h3>
+          <p class="meta">Bibliothèque Python open source · 2026</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite.</dd>
+            <dt>Solution</dt>
+            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, la comparaison appariée de deux configurations de juge, des découpages respectant les groupes.</dd>
+            <dt>Impact</dt>
+            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × 3 versions de Python en intégration continue.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Simulation · Package Python</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="side-projects" class="plate wrap" aria-labelledby="side-h">
+      <header class="plate-head"><h2 id="side-h">Projets personnels &amp; démos IA en ligne</h2><span class="pl">Planche II</span></header>
+      <p class="lead">Applications conçues pour la famille et par curiosité — terrains d'essai pour le calcul d'éphémérides, la rédaction LLM ancrée, l'extraction structurée et l'IA frugale sans jetons à l'exécution.</p>
+
+      <article class="entry text" id="hora">
+        <div>
+          <h3><a href="https://hora-horo.com/" target="_blank" rel="noopener">Hora Horoscope : thèmes d'astrologie uranienne sur éphémérides JPL</a></h3>
+          <p class="meta">Projet loisir, démo en ligne · 2026</p>
+        </div>
+        <div>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>L'astrologie uranienne (école de Hambourg) lit un thème à travers le cadran de 90°, les mi-points et les images planétaires : des calculs fastidieux à la main et mal couverts par les applications d'astrologie grand public, en particulier pour les utilisateurs thaïlandophones.</dd>
+            <dt>Solution</dt>
+            <dd>Une application web bilingue thaï/anglais qui calcule le thème complet à partir des positions NASA/JPL DE440 : 22 facteurs, le cadran de 90°, l'arbre des mi-points, les images planétaires classées par exactitude, l'arc solaire, les transits et une éphéméride graphique. Une lecture rédigée par IA, en option, est construite uniquement à partir des images et des passages calculés pour le thème, et chaque paragraphe les cite.</dd>
+            <dt>Impact</dt>
+            <dd>Un projet loisir, fait pour le plaisir et en ligne comme démo publique : tous les calculs sont gratuits et sans compte. Un terrain de jeu pour le calcul numérique d'éphémérides et la rédaction par LLM ancrée dans des résultats calculés.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Next.js · Vercel · Éphémérides JPL · Génération par LLM · Génération ancrée · i18n (thaï / anglais)</p>
+          <p class="links"><a class="go" href="https://hora-horo.com/" target="_blank" rel="noopener">Démo en ligne</a></p>
+        </div>
+      </article>
+
+      <article class="entry text" id="sunny-spell">
+        <div>
+          <h3><a href="https://sunny-spell.ai.studio" target="_blank" rel="noopener">SunnySpell : orthographe et vocabulaire anglais pour les enfants thaïlandais</a></h3>
+          <p class="meta">Projet loisir, démo en ligne · 2026</p>
+        </div>
+        <div>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Les écoliers thaïlandais rapportent chaque semaine des listes de mots anglais, mais une simple liste ne donne ni le sens en thaï, ni une prononciation lisible par un enfant, et peu de raisons de s'entraîner chaque jour. Conçue d'abord pour ma petite sœur.</dd>
+            <dt>Solution</dt>
+            <dd>Une application web ludique construite sur les vrais devoirs de l'enfant. Les parents collent un tableau de mots entier depuis LINE, Excel ou Word, expressions de plusieurs mots comprises. Chaque mot est classé de P.1 à P.6 (les six années du primaire thaïlandais) et reçoit une traduction en thaï, une prononciation écrite en alphabet thaï et une phrase d'exemple. Les enfants s'entraînent avec des cartes mémoire, des quiz de rappel et la lecture audio des mots. Un hibou assistant IA propose de nouveaux mots liés, adaptés à leur niveau et absents de leur bibliothèque, et rédige une astuce mnémotechnique pour chaque mot.</dd>
+            <dt>Impact</dt>
+            <dd>Transforme les devoirs de la semaine en courtes séances quotidiennes, entretenues par des points, des séries de jours, des objectifs hebdomadaires de maîtrise, des badges et un classement. Un espace parent protégé par code PIN gère plusieurs profils d'enfants.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Google AI Studio · Gemini · Génération de contenu par LLM · Synthèse vocale · Ludification · Thaï / anglais</p>
+          <p class="links"><a class="go" href="https://sunny-spell.ai.studio" target="_blank" rel="noopener">Démo en ligne</a></p>
+        </div>
+      </article>
+
+      <article class="entry text" id="nu-rak-lek">
+        <div>
+          <h3><a href="https://mama-math.ai.studio" target="_blank" rel="noopener"><span lang="th">หนูรักเลข</span> (Nu Rak Lek) : un cours visuel sur les fractions pour enfants</a></h3>
+          <p class="meta">Projet loisir, démo en ligne · 2026</p>
+        </div>
+        <div>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Les enfants d'environ 8 à 11 ans (P.3 à P.5) abordent souvent les fractions comme des règles à apprendre par cœur, où une erreur ressemble à un échec, et les parents voient rarement où l'enfant bloque vraiment.</dd>
+            <dt>Solution</dt>
+            <dd>Huit leçons animées de 3 à 5 minutes, avec des pizzas, des barres de fractions et des droites graduées, du sens d'une fraction jusqu'aux dénominateurs différents, aux fractions impropres et aux problèmes. Les exercices mêlent glisser-déposer, association, calcul et problèmes concrets, avec des indices pas à pas et une mission quotidienne adaptative de 5 questions. Une erreur ne coûte jamais de points ; réessayer rapporte des points d'effort.</dd>
+            <dt>Impact</dt>
+            <dd>La narration par une voix d'enseignant IA tient en 76 extraits générés à l'avance et intégrés à l'application : les leçons ne consomment aucun jeton d'IA. Un tableau de bord parent/enseignant montre l'évolution de la justesse sur 7 jours, la justesse par thème face à un seuil de maîtrise de 75 %, les indices par question, le temps de réflexion et les erreurs récurrentes, avec des conseils pour en parler à la maison. Toutes les données restent sur l'appareil.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Google AI Studio · Apprentissage adaptatif · Synthèse vocale pré-générée · Analytique d'apprentissage · Données sur l'appareil · Programme modulaire</p>
+          <p class="links"><a class="go" href="https://mama-math.ai.studio" target="_blank" rel="noopener">Démo en ligne</a></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Sathapana Chawananon · Composé en Libre Franklin et Source Serif 4</span>
+      <a href="../">Retour au portfolio</a>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

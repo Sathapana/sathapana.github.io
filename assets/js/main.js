@@ -66,23 +66,31 @@ function initLineList() {
 
 // CV: the print stylesheet lays the page out as a CV; name the PDF after it.
 function initCv() {
+  const printBtns = document.querySelectorAll("[data-print]");
+  if (!printBtns.length) return;
   const title = document.title;
   const cvTitle = document.documentElement.lang === "fr" ? "CV Sathapana Chawananon" : "Sathapana Chawananon CV";
   window.addEventListener("beforeprint", () => { document.title = cvTitle; });
   window.addEventListener("afterprint", () => { document.title = title; });
-  document.querySelectorAll("[data-print]").forEach(btn => btn.addEventListener("click", () => window.print()));
+  printBtns.forEach(btn => btn.addEventListener("click", () => window.print()));
 }
 
 // The toggle is a plain link to the other language's page; remember the choice so index.html can redirect.
-document.getElementById("lang-toggle").addEventListener("click", event => {
-  storage.set("lang", event.currentTarget.hreflang);
-});
+const langToggle = document.getElementById("lang-toggle");
+if (langToggle) {
+  langToggle.addEventListener("click", event => {
+    storage.set("lang", event.currentTarget.hreflang);
+  });
+}
 
-document.getElementById("theme-toggle").addEventListener("click", () => {
-  const next = currentTheme() === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  storage.set("theme", next);
-});
+const themeToggle = document.getElementById("theme-toggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    storage.set("theme", next);
+  });
+}
 
 document.getElementById("year").textContent = new Date().getFullYear();
 initNavHighlight();

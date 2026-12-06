@@ -8,13 +8,13 @@ web
 
 ## Users
 
-Primary: recruiters and hiring managers filling Data Scientist roles (permanent or fixed-term) in Paris / Île-de-France, in pharma, materials, energy or environment. They skim fast on desktop or phone, confirm role, location, availability and contact, then open one case study to judge rigor.
+Primary: recruiters and hiring managers filling Data Scientist and Applied AI / LLM Engineer roles (permanent or fixed-term) in Paris / Île-de-France, in pharma, materials, energy, environment, or regulated technical domains. They skim fast on desktop or phone, confirm role, location and contact (availability kept undated), then open one case study to judge rigor.
 
 Secondary (confirmed by the copy, not weighted equally): technical readers who follow a case study into the code.
 
 ## Product Purpose
 
-Personal portfolio of Sathapana Chawananon. It gets an interview: within one screen a visitor should understand "a physical chemist turned data scientist", someone whose habit of justified parameters and quantified uncertainty now drives interpretable, calibrated ML. Success is a recruiter who can find role, location and contact without hunting, and who leaves with proof from a case study.
+Personal portfolio of Sathapana Chawananon. It gets an interview: within one screen a visitor should understand "a physical chemist turned data scientist and applied AI engineer", someone whose habit of justified parameters and quantified uncertainty now drives interpretable ML and grounded, measurable, frugal LLM systems. Success is a recruiter who can find role, location and contact without hunting, and who leaves with proof from a case study.
 
 ## Positioning
 
@@ -38,15 +38,17 @@ Years of fitting physics-based models to large, noisy measurement datasets (lase
 
 ## Brand Commitments
 
-- Name: Sathapana Chawananon. Title: Data Scientist, PhD in Physical Chemistry.
+- Name: Sathapana Chawananon. Title: Data Scientist & Applied AI Engineer, PhD in Physical Chemistry.
 - Voice: plain, precise, understated; claims are measured and qualified ("It reduces risk; it doesn't make money.").
 - The scientific background (spectroscopy, physical chemistry) is part of the identity and must stay visible.
 
 ## Evidence on Hand
 
-- Four projects: reliability-lab (PyPI library), greenhouse anomaly detection (case study, 17 figures), penny-stock crash hazard (case study, 7 figures), Hora Horoscope (hobby demo).
-- Experience: DILA (AI developer, work-study, 2025–present), CNRS postdoc, MONARIS / Sorbonne PhD, earlier research in Vancouver, Warsaw, Copenhagen.
-- Education: Loira Data Scientist RNCP 7 (in progress), PhD, MSc, BSc, DUT.
+- Six projects across two surfaces:
+  - Homepage (`index.html` / `fr/index.html`, Plate III "Selected projects"): shows only the 3 flagships (which also print in the A4 CV): greenhouse anomaly detection (case study, 17 figures), penny-stock crash hazard (case study, 7 figures), reliability-lab (PyPI library; dedicated case study page planned as a follow-up), with a footer link to the full catalog.
+  - Projects archive (`projects/index.html` / `fr/projects/index.html`): displays all 6 projects split into Plate I "Selected work" (3 flagships) and Plate II "Side projects & live AI demos" (Hora Horoscope, SunnySpell, Nu Rak Lek).
+- Experience: DILA (AI developer, work-study, 2025–present: agentic RAG & tool-calling over public legal data with LangChain/LangGraph, EcoLogits energy/carbon tracing), CNRS postdoc, MONARIS / Sorbonne PhD, earlier research in Vancouver, Warsaw, Copenhagen.
+- Education & publications: Loira Data Scientist RNCP 7 (in progress), PhD, MSc, BSc, DUT; peer-reviewed spectroscopy publications indexed on HAL Open Archive (`The Journal of Chemical Physics`, `Molecules`).
 - No portrait photo, testimonials, employer logos or press in the repo. Do not invent them.
 
 ## Product Principles
