@@ -132,16 +132,16 @@
         </figure>
         <div>
           <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab: how far can you trust an LLM judge?</a></h3>
-          <p class="meta">Open-source Python library · 2026</p>
+          <p class="meta">Open-source Python library · v0.7.0 · 2026</p>
           <dl class="psi">
             <dt>Problem</dt>
-            <dd>Krippendorff's alpha libraries return a single coefficient, but a reliability study of LLM judges or human annotators also needs failed ratings handled explicitly, honest intervals and leakage-safe splits.</dd>
+            <dd>Krippendorff's alpha libraries return a single coefficient, but a reliability study of LLM judges or human annotators also needs failed ratings handled explicitly, honest intervals, leakage-safe splits and a way to tell whether a new judge is as reliable as the old one.</dd>
             <dt>Solution</dt>
-            <dd>An open-source Python library on PyPI that wraps alpha in the full study design: an explicit status for every rating, white-box disagreement, named bootstrap schemes, paired comparison of two judge configurations, group-safe splits.</dd>
+            <dd>An open-source Python library on PyPI that wraps alpha in the full study design: an explicit status for every rating, white-box disagreement, named bootstrap schemes, LLM-judge traces (repeatability, prompt and order robustness, position bias), non-inferiority and equivalence tests between two judge configurations, sample-size planning, group-safe splits and a CLI that gates CI on reliability. Gwet's AC1, kappa and ICC come under the same declarations.</dd>
             <dt>Impact</dt>
-            <dd>Its 95% intervals hold up in simulation (<strong>93–95%</strong> coverage), where the classic KALPHA intervals are too narrow, covering only <strong>70–90%</strong> with three or more annotators. Tested on 3 OSes × 3 Python versions in CI.</dd>
+            <dd>Its 95% intervals hold up in simulation (<strong>93–95%</strong> coverage), where the classic KALPHA intervals are too narrow, covering only <strong>70–90%</strong> with three or more annotators. Tested on 3 OSes × Python 3.11–3.13 in CI.</dd>
           </dl>
-          <p class="keywords"><b>Keywords</b> Krippendorff's alpha · Inter-rater reliability · LLM-as-a-judge · Bootstrap · Simulation · Python package</p>
+          <p class="keywords"><b>Keywords</b> Krippendorff's alpha · Inter-rater reliability · LLM-as-a-judge · Bootstrap · Non-inferiority testing · Simulation · Python package</p>
           <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
         </div>
       </article>

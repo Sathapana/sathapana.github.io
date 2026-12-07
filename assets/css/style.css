@@ -236,7 +236,7 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; }
 .links a { color: var(--ink); }
 .links .go { color: var(--red); text-decoration-color: currentColor; }
-/* Fig. 4: a small inline chart (reliability-lab coverage). */
+/* Fig. 2: a small inline chart (reliability-lab coverage). */
 .coverage { display: block; width: 100%; height: auto; font-family: var(--sans); }
 .coverage .gridl { stroke: var(--hair); }
 .coverage .nom { stroke: var(--ink); stroke-dasharray: 4 3; }

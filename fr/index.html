@@ -174,10 +174,43 @@
     <section id="projects" class="plate wrap" aria-labelledby="projects-h">
       <header class="plate-head"><h2 id="projects-h">Projets sélectionnés</h2><span class="pl">Planche III</span></header>
 
-      <article class="entry" id="greenhouse">
+      <article class="entry" id="reliability-lab">
+        <figure class="entry-fig">
+          <div class="mat svg">
+            <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig2-cap">
+              <g class="gridl"><path d="M195.5 20V112M280.5 20V112M365.5 20V112M450.5 20V112"/></g>
+              <rect class="ours" x="390.5" y="34" width="17" height="16"/>
+              <rect class="theirs" x="195.5" y="76" width="170" height="16"/>
+              <path class="nom" d="M407.5 14V116"/>
+              <text class="lbl" x="0" y="47">reliability-lab</text>
+              <text class="lbl" x="0" y="89">KALPHA, 3+ annot.</text>
+              <text x="195.5" y="132" text-anchor="middle">70 %</text><text x="280.5" y="132" text-anchor="middle">80 %</text><text x="365.5" y="132" text-anchor="middle">90 %</text><text x="450.5" y="132" text-anchor="middle">100 %</text>
+              <text x="407.5" y="10" text-anchor="middle">nominal 95 %</text>
+            </svg>
+          </div>
+          <figcaption id="fig2-cap"><b>Fig. 2</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab, 70–90 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab : peut-on se fier à un juge LLM ?</a></h3>
+          <p class="meta">Bibliothèque Python open source · v0.7.0 · 2026</p>
+          <p class="print-only cv-url">github.com/Sathapana/reliability-lab · pypi.org/project/reliability-lab</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite, et dire si un nouveau juge est aussi fiable que l'ancien.</dd>
+            <dt>Solution</dt>
+            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, des traces de juges LLM (répétabilité, robustesse au prompt et à l'ordre, biais de position), des tests de non-infériorité et d'équivalence entre deux configurations de juge, la planification de la taille d'échantillon, des découpages respectant les groupes et une CLI qui conditionne la CI à la fiabilité. AC1 de Gwet, kappa et ICC sont calculés sous les mêmes déclarations.</dd>
+            <dt>Impact</dt>
+            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × Python 3.11–3.13 en intégration continue.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Test de non-infériorité · Simulation · Package Python</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
+        </div>
+      </article>
+
+      <article class="entry flip" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Nuage de points schématique sur données synthétiques, température de l'air contre humidité, standardisées : un point rouge reste dans les deux plages par variable mais hors de l'ellipse de Mahalanobis."></a>
-          <figcaption><b>Fig. 2</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
+          <figcaption><b>Fig. 3</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/greenhouse-anomaly-detection/">Anomalies cachées dans le climat d'une serre</a></h3>
@@ -196,10 +229,10 @@
         </div>
       </article>
 
-      <article class="entry flip" id="penny">
+      <article class="entry" id="penny">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="../projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Intervalles de la variation de la CVaR 5 % pour six règles d'exclusion, en validation et sur le test final : seules les règles fondées sur le hazard E2 se situent nettement à droite de zéro."></a>
-          <figcaption><b>Fig. 3</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation et sur le test final ; les autres règles, non.</figcaption>
+          <figcaption><b>Fig. 4</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation et sur le test final ; les autres règles, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/penny-stock-survival/">Risque de krach des penny stocks américaines</a></h3>
@@ -215,39 +248,6 @@
           </dl>
           <p class="keywords"><b>Mots-clés</b> Analyse de survie · Cox PH · Hazard en temps discret · XGBoost · Calibration · Pré-enregistrement</p>
           <p class="links"><a class="go" href="../projects/penny-stock-survival/" hreflang="en">Étude de cas (en anglais)</a><a href="https://github.com/Sathapana/PennyStock_survival" target="_blank" rel="noopener">Code</a></p>
-        </div>
-      </article>
-
-      <article class="entry" id="reliability-lab">
-        <figure class="entry-fig">
-          <div class="mat svg">
-            <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig4-cap">
-              <g class="gridl"><path d="M195.5 20V112M280.5 20V112M365.5 20V112M450.5 20V112"/></g>
-              <rect class="ours" x="390.5" y="34" width="17" height="16"/>
-              <rect class="theirs" x="195.5" y="76" width="170" height="16"/>
-              <path class="nom" d="M407.5 14V116"/>
-              <text class="lbl" x="0" y="47">reliability-lab</text>
-              <text class="lbl" x="0" y="89">KALPHA, 3+ annot.</text>
-              <text x="195.5" y="132" text-anchor="middle">70 %</text><text x="280.5" y="132" text-anchor="middle">80 %</text><text x="365.5" y="132" text-anchor="middle">90 %</text><text x="450.5" y="132" text-anchor="middle">100 %</text>
-              <text x="407.5" y="10" text-anchor="middle">nominal 95 %</text>
-            </svg>
-          </div>
-          <figcaption id="fig4-cap"><b>Fig. 4</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab, 70–90 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
-        </figure>
-        <div>
-          <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab : peut-on se fier à un juge LLM ?</a></h3>
-          <p class="meta">Bibliothèque Python open source · 2026</p>
-          <p class="print-only cv-url">github.com/Sathapana/reliability-lab · pypi.org/project/reliability-lab</p>
-          <dl class="psi">
-            <dt>Problème</dt>
-            <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite.</dd>
-            <dt>Solution</dt>
-            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, la comparaison appariée de deux configurations de juge, des découpages respectant les groupes.</dd>
-            <dt>Impact</dt>
-            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × 3 versions de Python en intégration continue.</dd>
-          </dl>
-          <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Simulation · Package Python</p>
-          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
         </div>
       </article>
 

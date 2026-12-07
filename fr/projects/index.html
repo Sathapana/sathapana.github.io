@@ -127,16 +127,16 @@
         </figure>
         <div>
           <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab : peut-on se fier à un juge LLM ?</a></h3>
-          <p class="meta">Bibliothèque Python open source · 2026</p>
+          <p class="meta">Bibliothèque Python open source · v0.7.0 · 2026</p>
           <dl class="psi">
             <dt>Problème</dt>
-            <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite.</dd>
+            <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite, et dire si un nouveau juge est aussi fiable que l'ancien.</dd>
             <dt>Solution</dt>
-            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, la comparaison appariée de deux configurations de juge, des découpages respectant les groupes.</dd>
+            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, des traces de juges LLM (répétabilité, robustesse au prompt et à l'ordre, biais de position), des tests de non-infériorité et d'équivalence entre deux configurations de juge, la planification de la taille d'échantillon, des découpages respectant les groupes et une CLI qui conditionne la CI à la fiabilité. AC1 de Gwet, kappa et ICC sont calculés sous les mêmes déclarations.</dd>
             <dt>Impact</dt>
-            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × 3 versions de Python en intégration continue.</dd>
+            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × Python 3.11–3.13 en intégration continue.</dd>
           </dl>
-          <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Simulation · Package Python</p>
+          <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Test de non-infériorité · Simulation · Package Python</p>
           <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
         </div>
       </article>

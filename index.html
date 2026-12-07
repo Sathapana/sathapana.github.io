@@ -177,10 +177,43 @@
     <section id="projects" class="plate wrap" aria-labelledby="projects-h">
       <header class="plate-head"><h2 id="projects-h">Selected projects</h2><span class="pl">Plate III</span></header>
 
-      <article class="entry" id="greenhouse">
+      <article class="entry" id="reliability-lab">
+        <figure class="entry-fig">
+          <div class="mat svg">
+            <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig2-cap">
+              <g class="gridl"><path d="M195.5 20V112M280.5 20V112M365.5 20V112M450.5 20V112"/></g>
+              <rect class="ours" x="390.5" y="34" width="17" height="16"/>
+              <rect class="theirs" x="195.5" y="76" width="170" height="16"/>
+              <path class="nom" d="M407.5 14V116"/>
+              <text class="lbl" x="0" y="47">reliability-lab</text>
+              <text class="lbl" x="0" y="89">KALPHA, 3+ raters</text>
+              <text x="195.5" y="132" text-anchor="middle">70%</text><text x="280.5" y="132" text-anchor="middle">80%</text><text x="365.5" y="132" text-anchor="middle">90%</text><text x="450.5" y="132" text-anchor="middle">100%</text>
+              <text x="407.5" y="10" text-anchor="middle">nominal 95%</text>
+            </svg>
+          </div>
+          <figcaption id="fig2-cap"><b>Fig. 2</b> Coverage of nominal 95% intervals for Krippendorff's alpha in simulation: 93–95% for reliability-lab, 70–90% for the classic KALPHA intervals with three or more annotators.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab: how far can you trust an LLM judge?</a></h3>
+          <p class="meta">Open-source Python library · v0.7.0 · 2026</p>
+          <p class="print-only cv-url">github.com/Sathapana/reliability-lab · pypi.org/project/reliability-lab</p>
+          <dl class="psi">
+            <dt>Problem</dt>
+            <dd>Krippendorff's alpha libraries return a single coefficient, but a reliability study of LLM judges or human annotators also needs failed ratings handled explicitly, honest intervals, leakage-safe splits and a way to tell whether a new judge is as reliable as the old one.</dd>
+            <dt>Solution</dt>
+            <dd>An open-source Python library on PyPI that wraps alpha in the full study design: an explicit status for every rating, white-box disagreement, named bootstrap schemes, LLM-judge traces (repeatability, prompt and order robustness, position bias), non-inferiority and equivalence tests between two judge configurations, sample-size planning, group-safe splits and a CLI that gates CI on reliability. Gwet's AC1, kappa and ICC come under the same declarations.</dd>
+            <dt>Impact</dt>
+            <dd>Its 95% intervals hold up in simulation (<strong>93–95%</strong> coverage), where the classic KALPHA intervals are too narrow, covering only <strong>70–90%</strong> with three or more annotators. Tested on 3 OSes × Python 3.11–3.13 in CI.</dd>
+          </dl>
+          <p class="keywords"><b>Keywords</b> Krippendorff's alpha · Inter-rater reliability · LLM-as-a-judge · Bootstrap · Non-inferiority testing · Simulation · Python package</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
+        </div>
+      </article>
+
+      <article class="entry flip" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Schematic scatter on synthetic data, standardised air temperature against humidity: a red point sits inside both per-variable bands but outside the Mahalanobis ellipse."></a>
-          <figcaption><b>Fig. 2</b> Schematic on synthetic data: the red point is inside each variable's normal band, yet outside the joint 99% ellipse. Per-variable alarms stay silent; the ellipse does not.</figcaption>
+          <figcaption><b>Fig. 3</b> Schematic on synthetic data: the red point is inside each variable's normal band, yet outside the joint 99% ellipse. Per-variable alarms stay silent; the ellipse does not.</figcaption>
         </figure>
         <div>
           <h3><a href="projects/greenhouse-anomaly-detection/">Hidden anomalies in a greenhouse climate</a></h3>
@@ -199,10 +232,10 @@
         </div>
       </article>
 
-      <article class="entry flip" id="penny">
+      <article class="entry" id="penny">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Interval plot of the change in CVaR 5% for six exclusion rules on validation and holdout data; only the rules that exclude by the E2 hazard sit clearly right of zero."></a>
-          <figcaption><b>Fig. 3</b> Risk overlay: excluding each day's riskiest decile by the E2 hazard cuts tail losses on validation and on the holdout; the other rules do not.</figcaption>
+          <figcaption><b>Fig. 4</b> Risk overlay: excluding each day's riskiest decile by the E2 hazard cuts tail losses on validation and on the holdout; the other rules do not.</figcaption>
         </figure>
         <div>
           <h3><a href="projects/penny-stock-survival/">Crash hazard in US penny stocks</a></h3>
@@ -218,39 +251,6 @@
           </dl>
           <p class="keywords"><b>Keywords</b> Survival analysis · Cox PH · Discrete-time hazard · XGBoost · Calibration · Pre-registration</p>
           <p class="links"><a class="go" href="projects/penny-stock-survival/">Read the case study</a><a href="https://github.com/Sathapana/PennyStock_survival" target="_blank" rel="noopener">Code</a></p>
-        </div>
-      </article>
-
-      <article class="entry" id="reliability-lab">
-        <figure class="entry-fig">
-          <div class="mat svg">
-            <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig4-cap">
-              <g class="gridl"><path d="M195.5 20V112M280.5 20V112M365.5 20V112M450.5 20V112"/></g>
-              <rect class="ours" x="390.5" y="34" width="17" height="16"/>
-              <rect class="theirs" x="195.5" y="76" width="170" height="16"/>
-              <path class="nom" d="M407.5 14V116"/>
-              <text class="lbl" x="0" y="47">reliability-lab</text>
-              <text class="lbl" x="0" y="89">KALPHA, 3+ raters</text>
-              <text x="195.5" y="132" text-anchor="middle">70%</text><text x="280.5" y="132" text-anchor="middle">80%</text><text x="365.5" y="132" text-anchor="middle">90%</text><text x="450.5" y="132" text-anchor="middle">100%</text>
-              <text x="407.5" y="10" text-anchor="middle">nominal 95%</text>
-            </svg>
-          </div>
-          <figcaption id="fig4-cap"><b>Fig. 4</b> Coverage of nominal 95% intervals for Krippendorff's alpha in simulation: 93–95% for reliability-lab, 70–90% for the classic KALPHA intervals with three or more annotators.</figcaption>
-        </figure>
-        <div>
-          <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab: how far can you trust an LLM judge?</a></h3>
-          <p class="meta">Open-source Python library · 2026</p>
-          <p class="print-only cv-url">github.com/Sathapana/reliability-lab · pypi.org/project/reliability-lab</p>
-          <dl class="psi">
-            <dt>Problem</dt>
-            <dd>Krippendorff's alpha libraries return a single coefficient, but a reliability study of LLM judges or human annotators also needs failed ratings handled explicitly, honest intervals and leakage-safe splits.</dd>
-            <dt>Solution</dt>
-            <dd>An open-source Python library on PyPI that wraps alpha in the full study design: an explicit status for every rating, white-box disagreement, named bootstrap schemes, paired comparison of two judge configurations, group-safe splits.</dd>
-            <dt>Impact</dt>
-            <dd>Its 95% intervals hold up in simulation (<strong>93–95%</strong> coverage), where the classic KALPHA intervals are too narrow, covering only <strong>70–90%</strong> with three or more annotators. Tested on 3 OSes × 3 Python versions in CI.</dd>
-          </dl>
-          <p class="keywords"><b>Keywords</b> Krippendorff's alpha · Inter-rater reliability · LLM-as-a-judge · Bootstrap · Simulation · Python package</p>
-          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
         </div>
       </article>
 

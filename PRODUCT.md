@@ -45,7 +45,7 @@ Years of fitting physics-based models to large, noisy measurement datasets (lase
 ## Evidence on Hand
 
 - Six projects across two surfaces:
-  - Homepage (`index.html` / `fr/index.html`, Plate III "Selected projects"): shows only the 3 flagships (which also print in the A4 CV): greenhouse anomaly detection (case study, 17 figures), penny-stock crash hazard (case study, 7 figures), reliability-lab (PyPI library; dedicated case study page planned as a follow-up), with a footer link to the full catalog.
+  - Homepage (`index.html` / `fr/index.html`, Plate III "Selected projects"): shows only the 3 flagships (which also print in the A4 CV), in this order: reliability-lab (PyPI library; dedicated case study page planned as a follow-up), greenhouse anomaly detection (case study, 17 figures), penny-stock crash hazard (case study, 7 figures), with a footer link to the full catalog.
   - Projects archive (`projects/index.html` / `fr/projects/index.html`): displays all 6 projects split into Plate I "Selected work" (3 flagships) and Plate II "Side projects & live AI demos" (Hora Horoscope, SunnySpell, Nu Rak Lek).
 - Experience: DILA (AI developer, work-study, 2025–present: agentic RAG & tool-calling over public legal data with LangChain/LangGraph, EcoLogits energy/carbon tracing), CNRS postdoc, MONARIS / Sorbonne PhD, earlier research in Vancouver, Warsaw, Copenhagen.
 - Education & publications: Loira Data Scientist RNCP 7 (in progress), PhD, MSc, BSc, DUT; peer-reviewed spectroscopy publications indexed on HAL Open Archive (`The Journal of Chemical Physics`, `Molecules`).
