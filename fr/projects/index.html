@@ -55,10 +55,11 @@
     <section class="archive-hero wrap" aria-labelledby="projects-title">
       <a class="back" href="../">← Portfolio</a>
       <h1 id="projects-title">Projets</h1>
-      <p class="lead">Études de cas de recherche, bibliothèque open source et démos IA en ligne — de la détection d'anomalies boîte blanche et l'analyse de survie jusqu'à l'évaluation statistique de LLM, la génération ancrée et l'IA frugale.</p>
+      <p class="lead">Études de cas de recherche, bibliothèque open source et démos IA en ligne — de la détection d'anomalies boîte blanche, l'analyse de survie et la prévision J-1 du réseau électrique jusqu'à l'évaluation statistique de LLM, la génération ancrée et l'IA frugale.</p>
       <ul class="archive-facts">
-        <li>6 projets</li>
+        <li>7 projets</li>
         <li>2 études de cas</li>
+        <li>1 chaîne MLOps</li>
         <li>1 bibliothèque PyPI</li>
         <li>3 démos IA en ligne</li>
       </ul>
@@ -137,7 +138,43 @@
             <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × Python 3.11–3.13 en intégration continue.</dd>
           </dl>
           <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Test de non-infériorité · Simulation · Package Python</p>
-          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a></p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a><a href="https://sathapana.github.io/reliability-lab/" target="_blank" rel="noopener">Docs</a><a href="https://huggingface.co/spaces/SathapanaC/reliability-lab" target="_blank" rel="noopener">Hugging Face</a></p>
+        </div>
+      </article>
+
+      <article class="entry flip" id="gridcast">
+        <figure class="entry-fig">
+          <div class="mat svg">
+            <svg class="coverage" viewBox="0 0 480 160" role="img" aria-labelledby="fig4-cap">
+              <g class="gridl"><path d="M160.5 20V132M218.5 20V132M276.5 20V132M334.5 20V132M392.5 20V132M450.5 20V132"/></g>
+              <rect class="ours" x="160.5" y="28" width="102.1" height="16"/>
+              <text class="lbl" x="0" y="40">LightGBM</text><text class="on" x="257.1" y="40" text-anchor="end">0,88</text>
+              <rect class="theirs" x="160.5" y="54" width="132.2" height="16"/>
+              <text class="lbl" x="0" y="66">MSTL</text><text x="297.7" y="66">1,14</text>
+              <rect class="theirs" x="160.5" y="80" width="261.0" height="16"/>
+              <text class="lbl" x="0" y="92">Profil calendaire</text><text x="426.5" y="92">2,25</text>
+              <rect class="theirs" x="160.5" y="106" width="279.6" height="16"/>
+              <text class="lbl" x="0" y="118">Persistance t−168 h</text><text x="445.1" y="118">2,41</text>
+              <path class="nom" d="M276.5 14V136"/>
+              <text x="160.5" y="152" text-anchor="middle">0</text><text x="218.5" y="152" text-anchor="middle">0,5</text><text x="276.5" y="152" text-anchor="middle">1</text><text x="334.5" y="152" text-anchor="middle">1,5</text><text x="392.5" y="152" text-anchor="middle">2</text><text x="450.5" y="152" text-anchor="middle">2,5</text>
+              <text x="276.5" y="10" text-anchor="middle">prévision J-1 RTE = 1</text>
+            </svg>
+          </div>
+          <figcaption id="fig4-cap"><b>Fig. 4</b> Erreur de la prévision J-1 pour la France rapportée à celle de la prévision de RTE (rapport des erreurs absolues moyennes ; sous 1, mieux que RTE), backtest de février 2024 à novembre 2026 avec la météo telle qu'elle était prévue à l'époque.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">gridcast : prévision de consommation J-1 du réseau électrique français</a></h3>
+          <p class="meta">Projet MLOps personnel, en cours · 2026</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>RTE publie la consommation électrique française en quasi temps réel, mais écrase ces valeurs sur place, sans historique des versions. Une prévision évaluée sur les valeurs consolidées publiées plus tard utilise des données qui n'existaient pas au moment où elle aurait été émise : sa précision paraît meilleure qu'elle ne l'est.</dd>
+            <dt>Solution</dt>
+            <dd>Une chaîne MLOps de bout en bout sur données ouvertes. Un collecteur horaire sur GitHub Actions archive chaque révision dans un dataset Hugging Face ; un entrepôt dbt sur Postgres reconstitue les données telles qu'elles étaient connues à tout instant ; des modèles MSTL et LightGBM quantiles pour la France et ses 12 régions sont évalués en backtest et suivis dans MLflow. Un job quotidien émet à midi la prévision du lendemain, un service FastAPI la sert, et le rejeu de 7 journées difficiles (changements d'heure, jours fériés, vagues de froid) tourne en CI.</dd>
+            <dt>Impact</dt>
+            <dd>Sur 1 034 jours de backtest, l'erreur du modèle LightGBM pour la France vaut <strong>0,88×</strong> celle de la prévision J-1 de RTE (MAE de <strong>1 135</strong> contre <strong>1 284 MW</strong>), un gain acquis surtout l'été ; RTE reste meilleur d'environ 15 % l'hiver. Ses intervalles bruts à 90 % ne couvrent que <strong>75 %</strong> : la calibration est la prochaine étape.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Prévision de séries temporelles · Régression quantile · LightGBM · MSTL · dbt · MLflow · FastAPI · Versionnage des données · Énergie</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/fr-grid-archive" target="_blank" rel="noopener">Hugging Face</a></p>
         </div>
       </article>
     </section>
