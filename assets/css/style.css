@@ -236,7 +236,7 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; font-family: var(--sans); font-size: 0.9375rem; font-weight: 600; }
 .links a { color: var(--ink); }
 .links .go { color: var(--red); text-decoration-color: currentColor; }
-/* Small inline charts (reliability-lab coverage, gridcast error ratio). */
+/* Small inline charts (reliability-lab coverage, gridcast forecast day). */
 .coverage { display: block; width: 100%; height: auto; font-family: var(--sans); }
 .coverage .gridl { stroke: var(--hair); }
 .coverage .nom { stroke: var(--ink); stroke-dasharray: 4 3; }
@@ -245,8 +245,11 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .coverage .ours { fill: var(--trace); }
 .coverage .theirs { fill: var(--ink-2); opacity: 0.55; }
 .coverage text.on { fill: var(--paper); font-weight: 600; }
-.coverage .band { fill: var(--trace); opacity: 0.14; }
-.coverage text.ttl { font-size: 12px; font-weight: 600; fill: var(--ink); }
+.coverage .band { fill: var(--trace); opacity: 0.22; }
+.dayplot path.med, .dayplot path.act, .dayplot path.rtel { fill: none; stroke-linejoin: round; }
+.dayplot .med { stroke: var(--trace); stroke-width: 2; }
+.dayplot .act { stroke: var(--ink); stroke-width: 2; }
+.dayplot .rtel { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .entry-fig .mat.svg { background: var(--paper); padding: 14px 14px 8px; }
 
 /* Experience: a ruled table of positions */
