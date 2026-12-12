@@ -211,6 +211,7 @@
       </article>
 
       <article class="entry flip" id="gridcast">
+      <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
             <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig3-cap">
@@ -226,17 +227,25 @@
           </div>
           <figcaption id="fig3-cap"><b>Fig. 3</b> Thursday 11 December 2026, France: the served model re-run after the fact with only what was known at the issue time, noon the day before. A hard day: demand came in about 3 GW below every forecast, RTE's included. The median missed by 3.5 GW on average (RTE: 1.9 GW) and 62% of half-hours fell inside the 90% band, against 88% over the 1,018-day backtest.</figcaption>
         </figure>
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">Every day</p><ol><li><b>Collect</b><span>every RTE revision, hourly</span></li><li class="key"><b>Forecast</b><span>noon D-1 · 13 series · q05–q95</span></li><li class="key"><b>Reconcile &amp; calibrate</b><span>regions sum to France · band tracks its misses</span></li><li><b>Alert</b><span>load off band · nuclear shortfall</span></li></ol></div>
+            <div><p class="hd">Feedback loop</p><ol><li><b>Label</b><span>a verdict on each alert, in a GitHub Issue</span></li><li><b>Drift check</b><span>weekly, by weather regime</span></li><li><b>Promotion gate</b><span>28 days on a shadow track</span></li></ol><p class="back">↺ promotes the new model to Forecast</p></div>
+          </div>
+          <figcaption id="fig4-cap"><b>Fig. 4</b> How it runs. Every day the service collects RTE's data, forecasts, calibrates and judges the forecasts it issued; the feedback loop labels each alert, checks drift by weather regime and promotes a new model only after 28 days on a shadow track.</figcaption>
+        </figure>
+      </div>
         <div>
           <h3><a href="https://sathapanac-gridcast.static.hf.space" target="_blank" rel="noopener">gridcast: tomorrow's electricity demand in France, with calibrated uncertainty</a></h3>
           <p class="meta">Personal MLOps project · live since December 2026</p>
           <p class="print-only cv-url">sathapanac-gridcast.static.hf.space · french-gridcast.streamlit.app · github.com/Sathapana/french-power-grid-mlops</p>
           <dl class="psi">
             <dt>Problem</dt>
-            <dd>Planning the grid for tomorrow means knowing, for every half-hour, how much electricity France will use and how far to trust that number. RTE publishes one national day-ahead figure, with no regional forecast, no uncertainty band and no alert when demand goes off course, while demand swings with temperature, holidays and clock changes.</dd>
+            <dd>Planning tomorrow's grid means knowing how much electricity France will use each half-hour, and how far to trust that number. RTE publishes one national figure, with no regional forecast, no uncertainty band and no alert, while demand swings with temperature, holidays and clock changes.</dd>
             <dt>Solution</dt>
-            <dd>A probabilistic forecast for France and its 12 regions, issued each day at noon for the next day's 48 half-hours. LightGBM quantile models use weather as it was forecast at the time; the regions are reconciled so they add up to France, and each region's 90% band is calibrated on its own recent errors, then keeps correcting itself from its live misses. An hourly job raises an alert only when demand leaves the band by a full band width, and a second detector flags nuclear output falling short of what availability and demand imply. Each alert opens a GitHub Issue for a verdict label. A weekly check splits live errors by weather regime, so a cold month reads as unusual inputs, not a failing model, and a new model reaches production only after 28 days on a shadow track. Every input is archived revision by revision, so backtests use only what was known at issue time.</dd>
+            <dd>A probabilistic forecast for France and its 12 regions, issued daily at noon for the next day's 48 half-hours: LightGBM quantiles on weather as it was forecast at the time, reconciled so the regions sum to France, with 90% bands calibrated per region. Once live, alerts, verdict labels, drift checks and a promotion gate close the loop.</dd>
             <dt>Impact</dt>
-            <dd>Over 1,018 backtest days, the error for France is <strong>0.87×</strong> that of RTE's own day-ahead forecast (MAE <strong>1,115</strong> vs <strong>1,284 MW</strong>), and the 90% bands hold <strong>88%</strong> of half-hours (target 87–93%). Across all 13 series the alert rule raises <strong>3.2</strong> incidents per 30 days; replaying Storm Ciarán, only Brittany pages. Live band tracking cuts region-months under 80% coverage from <strong>14%</strong> to <strong>2.4%</strong>. RTE is still better in winter.</dd>
+            <dd>Over 1,018 backtest days, France's error is <strong>0.87×</strong> that of RTE's own day-ahead forecast (MAE <strong>1,115</strong> vs <strong>1,284 MW</strong>), and the 90% bands hold <strong>88%</strong> of half-hours (target 87–93%). Across 13 series the alert rule raises <strong>3.2</strong> incidents per 30 days, and live band tracking cuts region-months under 80% coverage from <strong>14%</strong> to <strong>2.4%</strong>. RTE is still better in winter.</dd>
           </dl>
           <p class="keywords"><b>Keywords</b> Probabilistic forecasting · Conformal prediction · Hierarchical reconciliation · Anomaly detection · Drift monitoring · LightGBM · MLOps · Energy</p>
           <p class="links"><a class="go" href="https://sathapanac-gridcast.static.hf.space" target="_blank" rel="noopener">Live dashboard</a><a href="https://french-gridcast.streamlit.app" target="_blank" rel="noopener">Interactive app</a><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/SathapanaC/fr-grid-model" target="_blank" rel="noopener">Model</a></p>
@@ -246,7 +255,7 @@
       <article class="entry" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Schematic scatter on synthetic data, standardised air temperature against humidity: a red point sits inside both per-variable bands but outside the Mahalanobis ellipse."></a>
-          <figcaption><b>Fig. 4</b> Schematic on synthetic data: the red point is inside each variable's normal band, yet outside the joint 99% ellipse. Per-variable alarms stay silent; the ellipse does not.</figcaption>
+          <figcaption><b>Fig. 5</b> Schematic on synthetic data: the red point is inside each variable's normal band, yet outside the joint 99% ellipse. Per-variable alarms stay silent; the ellipse does not.</figcaption>
         </figure>
         <div>
           <h3><a href="projects/greenhouse-anomaly-detection/">Hidden anomalies in a greenhouse climate</a></h3>
@@ -268,7 +277,7 @@
       <article class="entry flip" id="penny">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Interval plot of the change in CVaR 5% for six exclusion rules on validation and holdout data; only the rules that exclude by the E2 hazard sit clearly right of zero."></a>
-          <figcaption><b>Fig. 5</b> Risk overlay: excluding each day's riskiest decile by the E2 hazard cuts tail losses on validation and on the holdout; the other rules do not.</figcaption>
+          <figcaption><b>Fig. 6</b> Risk overlay: excluding each day's riskiest decile by the E2 hazard cuts tail losses on validation and on the holdout; the other rules do not.</figcaption>
         </figure>
         <div>
           <h3><a href="projects/penny-stock-survival/">Crash hazard in US penny stocks</a></h3>

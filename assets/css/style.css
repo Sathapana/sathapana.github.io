@@ -203,7 +203,8 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 /* Project entries */
 .entry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 56px; padding: 36px 0; border-top: 1px solid var(--hair); align-items: start; }
 .entry:first-of-type { border-top: 0; padding-top: 0; }
-.entry.flip .entry-fig { order: 2; }
+.entry.flip .entry-fig, .entry.flip .entry-figs { order: 2; }
+.entry-figs { display: grid; gap: 28px; }
 .entry.text { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .plate > .lead { margin-bottom: 28px; }
 .plate-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--ink); }
@@ -249,6 +250,16 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .dayplot path.med, .dayplot path.act, .dayplot path.rtel { fill: none; stroke-linejoin: round; }
 .dayplot .med { stroke: var(--trace); stroke-width: 2; }
 .dayplot .act { stroke: var(--ink); stroke-width: 2; }
+.entry-fig .mat.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-family: var(--sans); padding: 14px; }
+.flow .hd { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin: 0 0 10px; }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.flow li { position: relative; border: 1px solid var(--hair); border-radius: 3px; padding: 7px 10px 8px; line-height: 1.3; }
+.flow li.key { border-color: var(--trace); box-shadow: inset 0 0 0 1px var(--trace); }
+.flow li b { display: block; font-size: 14px; font-weight: 650; color: var(--ink); }
+.flow li span { display: block; font-size: 13px; color: var(--ink-2); }
+.flow li + li::before { content: "↓"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 20px; color: var(--ink-2); }
+.flow .back { margin: 12px 0 0; font-size: 13px; color: var(--ink-2); }
+@media (max-width: 520px) { .entry-fig .mat.flow { grid-template-columns: 1fr; } }
 .dayplot .rtel { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .entry-fig .mat.svg { background: var(--paper); padding: 14px 14px 8px; }
 
@@ -368,8 +379,8 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .nav-links::-webkit-scrollbar { display: none; }
   .title-grid, .profile, .entry, .entry.text, .position { grid-template-columns: minmax(0, 1fr); }
   .profile .lead { grid-column: 1; }
-  .entry.flip .entry-fig { order: 0; }
-  .entry-fig { max-width: 560px; }
+  .entry.flip .entry-fig, .entry.flip .entry-figs { order: 0; }
+  .entry-fig, .entry-figs { max-width: 560px; }
   .position { gap: 4px; }
   /* The plate keeps its scale on phones and scrolls sideways inside its frame. */
   .spectrum.spectrum-wide { display: none; }
@@ -411,7 +422,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   }
   html { font-size: 9pt; }
   body { font-size: 1rem; line-height: 1.4; background: #fff; }
-  .runhead, .plate-fig, .entry-fig, .acts, .links, .no-print, .colophon, .consent, #consent, .plate-head .pl { display: none !important; }
+  .runhead, .plate-fig, .entry-fig, .entry-figs, .acts, .links, .no-print, .colophon, .consent, #consent, .plate-head .pl { display: none !important; }
   .print-only { display: block; }
   .wrap { max-width: none; padding: 0; }
   a { color: inherit; text-decoration: none; }

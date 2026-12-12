@@ -143,6 +143,7 @@
       </article>
 
       <article class="entry flip" id="gridcast">
+      <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
             <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig4-cap">
@@ -158,16 +159,24 @@
           </div>
           <figcaption id="fig4-cap"><b>Fig. 4</b> Jeudi 11 décembre 2026, France : le modèle en service relancé après coup avec seulement ce qui était connu à l'émission, la veille à midi. Une journée difficile : la consommation est restée environ 3 GW sous toutes les prévisions, y compris celle de RTE. La médiane s'est trompée de 3,5 GW en moyenne (RTE : 1,9 GW) et 62 % des demi-heures sont tombées dans l'intervalle à 90 %, contre 88 % sur les 1 018 jours de backtest.</figcaption>
         </figure>
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">Chaque jour</p><ol><li><b>Collecte</b><span>chaque révision RTE, chaque heure</span></li><li class="key"><b>Prévision</b><span>J-1 à midi · 13 séries · q05–q95</span></li><li class="key"><b>Réconcilier et calibrer</b><span>somme = France · l'intervalle suit ses écarts</span></li><li><b>Alerte</b><span>hors intervalle · déficit nucléaire</span></li></ol></div>
+            <div><p class="hd">Boucle de suivi</p><ol><li><b>Verdict</b><span>sur chaque alerte, dans une issue GitHub</span></li><li><b>Dérive</b><span>chaque semaine, par régime météo</span></li><li><b>Porte de promotion</b><span>28 jours en shadow</span></li></ol><p class="back">↺ promeut le nouveau modèle vers la Prévision</p></div>
+          </div>
+          <figcaption id="fig5-cap"><b>Fig. 5</b> Fonctionnement. Chaque jour, le service collecte les données de RTE, prévoit, calibre et juge les prévisions émises ; la boucle de suivi étiquette chaque alerte, contrôle la dérive par régime météo et ne promeut un nouveau modèle qu'après 28 jours en shadow.</figcaption>
+        </figure>
+      </div>
         <div>
           <h3><a href="https://sathapanac-gridcast.static.hf.space" target="_blank" rel="noopener">gridcast : la consommation électrique de demain en France, avec une incertitude calibrée</a></h3>
           <p class="meta">Projet MLOps personnel · en service depuis décembre 2026</p>
           <dl class="psi">
             <dt>Problème</dt>
-            <dd>Planifier le réseau pour le lendemain demande de savoir, pour chaque demi-heure, combien d'électricité la France consommera et à quel point se fier à ce chiffre. RTE publie une seule prévision J-1 nationale, sans prévision régionale, sans intervalle d'incertitude et sans alerte quand la consommation dérive, alors qu'elle varie avec la température, les jours fériés et les changements d'heure.</dd>
+            <dd>Planifier le réseau du lendemain, c'est savoir combien d'électricité la France consommera à chaque demi-heure, et à quel point s'y fier. RTE publie un seul chiffre national, sans prévision régionale, sans intervalle ni alerte, alors que la consommation varie avec la température, les fériés et les changements d'heure.</dd>
             <dt>Solution</dt>
-            <dd>Une prévision probabiliste pour la France et ses 12 régions, émise chaque jour à midi pour les 48 demi-heures du lendemain. Des modèles LightGBM quantiles utilisent la météo telle qu'elle était prévue ; les régions sont réconciliées pour que leur somme égale la France, et l'intervalle à 90 % de chaque région est calibré sur ses propres erreurs récentes, puis se corrige en continu à partir de ses écarts en production. Un job horaire ne lève une alerte que si la consommation sort de l'intervalle d'au moins sa largeur, et un second détecteur signale une production nucléaire inférieure à ce qu'impliquent la disponibilité et la demande. Chaque alerte ouvre une issue GitHub pour un verdict étiqueté. Un contrôle hebdomadaire sépare les erreurs par régime météo, pour qu'un mois froid se lise comme des entrées inhabituelles et non comme un modèle défaillant, et un nouveau modèle n'entre en production qu'après 28 jours en shadow. Chaque donnée est archivée révision par révision, pour que les backtests n'utilisent que ce qui était connu à l'émission.</dd>
+            <dd>Une prévision probabiliste pour la France et ses 12 régions, émise chaque jour à midi pour les 48 demi-heures du lendemain : des quantiles LightGBM sur la météo telle qu'elle était prévue, réconciliés pour que les régions somment à la France, avec des intervalles à 90 % calibrés par région. En production, alertes, verdicts, contrôles de dérive et porte de promotion bouclent la boucle.</dd>
             <dt>Impact</dt>
-            <dd>Sur 1 018 jours de backtest, l'erreur pour la France vaut <strong>0,87×</strong> celle de la prévision J-1 de RTE (MAE de <strong>1 115</strong> contre <strong>1 284 MW</strong>), et les intervalles à 90 % contiennent <strong>88 %</strong> des demi-heures (cible 87–93 %). Sur les 13 séries, la règle d'alerte produit <strong>3,2</strong> incidents par 30 jours ; au rejeu de la tempête Ciarán, seule la Bretagne alerte. Le suivi en continu de l'intervalle fait passer les mois-régions sous 80 % de couverture de <strong>14 %</strong> à <strong>2,4 %</strong>. RTE reste meilleur l'hiver.</dd>
+            <dd>Sur 1 018 jours de backtest, l'erreur pour la France vaut <strong>0,87×</strong> celle de la prévision J-1 de RTE (MAE de <strong>1 115</strong> contre <strong>1 284 MW</strong>), et les intervalles à 90 % contiennent <strong>88 %</strong> des demi-heures (cible 87–93 %). Sur 13 séries, la règle d'alerte produit <strong>3,2</strong> incidents par 30 jours, et le suivi de l'intervalle fait passer les mois-régions sous 80 % de couverture de <strong>14 %</strong> à <strong>2,4 %</strong>. RTE reste meilleur l'hiver.</dd>
           </dl>
           <p class="keywords"><b>Mots-clés</b> Prévision probabiliste · Prédiction conforme · Réconciliation hiérarchique · Détection d'anomalies · Suivi de dérive · LightGBM · MLOps · Énergie</p>
           <p class="links"><a class="go" href="https://sathapanac-gridcast.static.hf.space" target="_blank" rel="noopener">Tableau de bord</a><a href="https://french-gridcast.streamlit.app" target="_blank" rel="noopener">Application interactive</a><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/SathapanaC/fr-grid-model" target="_blank" rel="noopener">Modèle</a></p>
