@@ -175,6 +175,7 @@
       <header class="plate-head"><h2 id="projects-h">Projets sélectionnés</h2><span class="pl">Planche III</span></header>
 
       <article class="entry" id="reliability-lab">
+      <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
             <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig2-cap">
@@ -190,6 +191,14 @@
           </div>
           <figcaption id="fig2-cap"><b>Fig. 2</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab, 70–90 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
         </figure>
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">Mesurer</p><ol><li class="key"><b>Annotations</b><span>chaque annotation garde un statut : observée, abstention ou échec</span></li><li><b>Déclarer</b><span>niveau, domaine de valeurs, codeurs et politique des manquants</span></li><li><b>Estimer</b><span>alpha et désaccord en boîte blanche ; AC1, kappa, ICC</span></li></ol></div>
+            <div><p class="hd">Décider</p><ol><li class="key"><b>Intervalle</b><span>un bootstrap nommé : unités, codeurs, deux voies ou KALPHA</span></li><li class="key"><b>Comparer</b><span>deux configurations de juge : non-infériorité ou équivalence</span></li><li><b>Porte CI</b><span>le code de sortie de la CLI bloque la CI sous le seuil</span></li></ol></div>
+          </div>
+          <figcaption id="fig3-cap"><b>Fig. 3</b> Déroulé d'une étude. Chaque annotation garde son statut, la mesure est déclarée avant le calcul de l'alpha, et chaque décision repose sur un intervalle nommé : un nouveau juge est-il aussi fiable que l'ancien, et la CI doit-elle passer ?</figcaption>
+        </figure>
+      </div>
         <div>
           <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab : peut-on se fier à un juge LLM ?</a></h3>
           <p class="meta">Bibliothèque Python open source · v0.7.0 · 2026</p>
@@ -198,7 +207,7 @@
             <dt>Problème</dt>
             <dd>Les bibliothèques d'alpha de Krippendorff renvoient un seul coefficient, alors qu'une étude de fiabilité de juges LLM ou d'annotateurs humains doit aussi traiter explicitement les annotations en échec, fournir des intervalles honnêtes et des découpages sans fuite, et dire si un nouveau juge est aussi fiable que l'ancien.</dd>
             <dt>Solution</dt>
-            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude : un statut explicite pour chaque annotation, le désaccord en « boîte blanche », des schémas de bootstrap nommés, des traces de juges LLM (répétabilité, robustesse au prompt et à l'ordre, biais de position), des tests de non-infériorité et d'équivalence entre deux configurations de juge, la planification de la taille d'échantillon, des découpages respectant les groupes et une CLI qui conditionne la CI à la fiabilité. AC1 de Gwet, kappa et ICC sont calculés sous les mêmes déclarations.</dd>
+            <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude, du statut de chaque annotation à la porte de CI. Elle couvre aussi les traces de juges LLM (répétabilité, robustesse au prompt et à l'ordre, biais de position), la planification de la taille d'échantillon et les découpages respectant les groupes ; AC1 de Gwet, kappa et ICC sont calculés sous les mêmes déclarations.</dd>
             <dt>Impact</dt>
             <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–90 %</strong> dès trois annotateurs. Testée sur 3 OS × Python 3.11–3.13 en intégration continue.</dd>
           </dl>
@@ -211,7 +220,7 @@
       <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
-            <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig3-cap">
+            <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig4-cap">
               <g class="gridl"><path d="M40 196.0H458M40 166.0H458M40 136.0H458M40 106.0H458M40 76.0H458M40 46.0H458"/></g>
               <path class="band" d="M40.0,106.7L48.7,111.2L57.4,118.7L66.1,119.7L74.8,126.6L83.5,129.0L92.2,131.9L101.0,136.4L109.7,140.8L118.4,139.8L127.1,135.0L135.8,130.3L144.5,121.2L153.2,105.1L161.9,95.3L170.6,80.8L179.3,62.5L188.0,52.9L196.8,48.2L205.5,47.6L214.2,48.6L222.9,49.2L231.6,47.6L240.3,50.5L249.0,44.1L257.7,49.3L266.4,55.3L275.1,60.0L283.8,63.0L292.5,63.7L301.2,65.3L310.0,73.3L318.7,75.7L327.4,77.8L336.1,76.9L344.8,70.9L353.5,65.1L362.2,60.4L370.9,50.5L379.6,61.9L388.3,69.9L397.0,85.9L405.8,93.1L414.5,98.2L423.2,105.7L431.9,102.3L440.6,100.4L449.3,103.1L449.3,143.3L440.6,138.1L431.9,139.7L423.2,146.4L414.5,137.4L405.8,131.2L397.0,121.8L388.3,110.4L379.6,100.5L370.9,93.4L362.2,99.0L353.5,108.2L344.8,112.3L336.1,119.9L327.4,120.3L318.7,118.1L310.0,112.8L301.2,106.9L292.5,106.7L283.8,106.4L275.1,102.9L266.4,98.2L257.7,94.1L249.0,91.7L240.3,96.2L231.6,92.1L222.9,93.6L214.2,91.8L205.5,91.0L196.8,91.7L188.0,95.6L179.3,104.6L170.6,117.7L161.9,133.9L153.2,147.5L144.5,176.2L135.8,187.0L127.1,189.7L118.4,191.9L109.7,192.9L101.0,192.2L92.2,185.6L83.5,184.6L74.8,174.6L66.1,163.7L57.4,163.5L48.7,151.6L40.0,148.7Z"/>
               <path class="rtel" d="M40.0,142.0L48.7,151.0L57.4,161.2L66.1,154.6L74.8,164.8L83.5,174.4L92.2,184.0L101.0,189.4L109.7,193.6L118.4,191.2L127.1,182.8L135.8,173.2L144.5,160.0L153.2,140.2L161.9,124.0L170.6,106.0L179.3,95.8L188.0,90.4L196.8,88.6L205.5,87.4L214.2,89.2L222.9,88.0L231.6,89.8L240.3,91.0L249.0,88.0L257.7,92.2L266.4,85.6L275.1,94.0L283.8,88.0L292.5,92.2L301.2,93.4L310.0,97.0L318.7,101.2L327.4,103.6L336.1,98.8L344.8,93.4L353.5,85.0L362.2,79.0L370.9,75.4L379.6,81.4L388.3,94.0L397.0,104.2L405.8,114.4L414.5,121.0L423.2,126.4L431.9,121.6L440.6,114.4L449.3,121.0"/>
@@ -222,14 +231,14 @@
               <rect class="band" x="0" y="4" width="14" height="10"/><text x="19" y="13">Intervalle 90 %</text><path class="med" d="M125.5 9h14"/><text x="144.5" y="13">Médiane LightGBM</text><path class="act" d="M257.3 9h14"/><text x="276.3" y="13">Réalisé</text><path class="rtel" d="M332.4 9h14"/><text x="351.4" y="13">J-1 RTE</text>
             </svg>
           </div>
-          <figcaption id="fig3-cap"><b>Fig. 3</b> Jeudi 11 décembre 2026, France : le modèle en service relancé après coup avec seulement ce qui était connu à l'émission, la veille à midi. Une journée difficile : la consommation est restée environ 3 GW sous toutes les prévisions, y compris celle de RTE. La médiane s'est trompée de 3,5 GW en moyenne (RTE : 1,9 GW) et 62 % des demi-heures sont tombées dans l'intervalle à 90 %, contre 88 % sur les 1 018 jours de backtest.</figcaption>
+          <figcaption id="fig4-cap"><b>Fig. 4</b> Jeudi 11 décembre 2026, France : le modèle en service relancé après coup avec seulement ce qui était connu à l'émission, la veille à midi. Une journée difficile : la consommation est restée environ 3 GW sous toutes les prévisions, y compris celle de RTE. La médiane s'est trompée de 3,5 GW en moyenne (RTE : 1,9 GW) et 62 % des demi-heures sont tombées dans l'intervalle à 90 %, contre 88 % sur les 1 018 jours de backtest.</figcaption>
         </figure>
         <figure class="entry-fig">
           <div class="mat svg flow">
             <div><p class="hd">Chaque jour</p><ol><li><b>Collecte</b><span>chaque révision RTE, chaque heure</span></li><li class="key"><b>Prévision</b><span>J-1 à midi · 13 séries · q05–q95</span></li><li class="key"><b>Réconcilier et calibrer</b><span>somme = France · l'intervalle suit ses écarts</span></li><li><b>Alerte</b><span>hors intervalle · déficit nucléaire</span></li></ol></div>
             <div><p class="hd">Boucle de suivi</p><ol><li><b>Verdict</b><span>sur chaque alerte, dans une issue GitHub</span></li><li><b>Dérive</b><span>chaque semaine, par régime météo</span></li><li><b>Porte de promotion</b><span>28 jours en shadow</span></li></ol><p class="back">↺ promeut le nouveau modèle vers la Prévision</p></div>
           </div>
-          <figcaption id="fig4-cap"><b>Fig. 4</b> Fonctionnement. Chaque jour, le service collecte les données de RTE, prévoit, calibre et juge les prévisions émises ; la boucle de suivi étiquette chaque alerte, contrôle la dérive par régime météo et ne promeut un nouveau modèle qu'après 28 jours en shadow.</figcaption>
+          <figcaption id="fig5-cap"><b>Fig. 5</b> Fonctionnement. Chaque jour, le service collecte les données de RTE, prévoit, calibre et juge les prévisions émises ; la boucle de suivi étiquette chaque alerte, contrôle la dérive par régime météo et ne promeut un nouveau modèle qu'après 28 jours en shadow.</figcaption>
         </figure>
       </div>
         <div>
@@ -252,7 +261,7 @@
       <article class="entry" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Nuage de points schématique sur données synthétiques, température de l'air contre humidité, standardisées : un point rouge reste dans les deux plages par variable mais hors de l'ellipse de Mahalanobis."></a>
-          <figcaption><b>Fig. 5</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
+          <figcaption><b>Fig. 6</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/greenhouse-anomaly-detection/">Anomalies cachées dans le climat d'une serre</a></h3>
@@ -274,7 +283,7 @@
       <article class="entry flip" id="penny">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="../projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Intervalles de la variation de la CVaR 5 % pour six règles d'exclusion, en validation et sur le test final : seules les règles fondées sur le hazard E2 se situent nettement à droite de zéro."></a>
-          <figcaption><b>Fig. 6</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation et sur le test final ; les autres règles, non.</figcaption>
+          <figcaption><b>Fig. 7</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation et sur le test final ; les autres règles, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/penny-stock-survival/">Risque de krach des penny stocks américaines</a></h3>

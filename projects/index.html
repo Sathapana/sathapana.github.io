@@ -116,6 +116,7 @@
       </article>
 
       <article class="entry" id="reliability-lab">
+      <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
             <svg class="coverage" viewBox="0 0 480 150" role="img" aria-labelledby="fig3-cap">
@@ -131,6 +132,14 @@
           </div>
           <figcaption id="fig3-cap"><b>Fig. 3</b> Coverage of nominal 95% intervals for Krippendorff's alpha in simulation: 93–95% for reliability-lab, 70–90% for the classic KALPHA intervals with three or more annotators.</figcaption>
         </figure>
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">Measure</p><ol><li class="key"><b>Ratings</b><span>every rating keeps a status: observed, abstained or failed</span></li><li><b>Declare</b><span>level, value domain, coders and missing-data policy</span></li><li><b>Estimate</b><span>alpha with white-box disagreement; AC1, kappa, ICC</span></li></ol></div>
+            <div><p class="hd">Decide</p><ol><li class="key"><b>Interval</b><span>a named bootstrap: units, coders, two-way or KALPHA</span></li><li class="key"><b>Compare</b><span>two judge configurations: non-inferiority or equivalence</span></li><li><b>Gate</b><span>the CLI's exit code fails CI below the bar</span></li></ol></div>
+          </div>
+          <figcaption id="fig4-cap"><b>Fig. 4</b> How a study runs. Each rating keeps its status, the measurement is declared before alpha is computed, and every decision rests on a named interval: is a new judge as reliable as the old one, and should CI pass?</figcaption>
+        </figure>
+      </div>
         <div>
           <h3><a href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">reliability-lab: how far can you trust an LLM judge?</a></h3>
           <p class="meta">Open-source Python library · v0.7.0 · 2026</p>
@@ -138,7 +147,7 @@
             <dt>Problem</dt>
             <dd>Krippendorff's alpha libraries return a single coefficient, but a reliability study of LLM judges or human annotators also needs failed ratings handled explicitly, honest intervals, leakage-safe splits and a way to tell whether a new judge is as reliable as the old one.</dd>
             <dt>Solution</dt>
-            <dd>An open-source Python library on PyPI that wraps alpha in the full study design: an explicit status for every rating, white-box disagreement, named bootstrap schemes, LLM-judge traces (repeatability, prompt and order robustness, position bias), non-inferiority and equivalence tests between two judge configurations, sample-size planning, group-safe splits and a CLI that gates CI on reliability. Gwet's AC1, kappa and ICC come under the same declarations.</dd>
+            <dd>An open-source Python library on PyPI that wraps alpha in the full study design, from the status of each rating to a CI gate. It also covers LLM-judge traces (repeatability, prompt and order robustness, position bias), sample-size planning and group-safe splits, with Gwet's AC1, kappa and ICC under the same declarations.</dd>
             <dt>Impact</dt>
             <dd>Its 95% intervals hold up in simulation (<strong>93–95%</strong> coverage), where the classic KALPHA intervals are too narrow, covering only <strong>70–90%</strong> with three or more annotators. Tested on 3 OSes × Python 3.11–3.13 in CI.</dd>
           </dl>
@@ -151,7 +160,7 @@
       <div class="entry-figs">
         <figure class="entry-fig">
           <div class="mat svg">
-            <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig4-cap">
+            <svg class="coverage dayplot" viewBox="0 0 480 220" role="img" aria-labelledby="fig5-cap">
               <g class="gridl"><path d="M40 196.0H458M40 166.0H458M40 136.0H458M40 106.0H458M40 76.0H458M40 46.0H458"/></g>
               <path class="band" d="M40.0,106.7L48.7,111.2L57.4,118.7L66.1,119.7L74.8,126.6L83.5,129.0L92.2,131.9L101.0,136.4L109.7,140.8L118.4,139.8L127.1,135.0L135.8,130.3L144.5,121.2L153.2,105.1L161.9,95.3L170.6,80.8L179.3,62.5L188.0,52.9L196.8,48.2L205.5,47.6L214.2,48.6L222.9,49.2L231.6,47.6L240.3,50.5L249.0,44.1L257.7,49.3L266.4,55.3L275.1,60.0L283.8,63.0L292.5,63.7L301.2,65.3L310.0,73.3L318.7,75.7L327.4,77.8L336.1,76.9L344.8,70.9L353.5,65.1L362.2,60.4L370.9,50.5L379.6,61.9L388.3,69.9L397.0,85.9L405.8,93.1L414.5,98.2L423.2,105.7L431.9,102.3L440.6,100.4L449.3,103.1L449.3,143.3L440.6,138.1L431.9,139.7L423.2,146.4L414.5,137.4L405.8,131.2L397.0,121.8L388.3,110.4L379.6,100.5L370.9,93.4L362.2,99.0L353.5,108.2L344.8,112.3L336.1,119.9L327.4,120.3L318.7,118.1L310.0,112.8L301.2,106.9L292.5,106.7L283.8,106.4L275.1,102.9L266.4,98.2L257.7,94.1L249.0,91.7L240.3,96.2L231.6,92.1L222.9,93.6L214.2,91.8L205.5,91.0L196.8,91.7L188.0,95.6L179.3,104.6L170.6,117.7L161.9,133.9L153.2,147.5L144.5,176.2L135.8,187.0L127.1,189.7L118.4,191.9L109.7,192.9L101.0,192.2L92.2,185.6L83.5,184.6L74.8,174.6L66.1,163.7L57.4,163.5L48.7,151.6L40.0,148.7Z"/>
               <path class="rtel" d="M40.0,142.0L48.7,151.0L57.4,161.2L66.1,154.6L74.8,164.8L83.5,174.4L92.2,184.0L101.0,189.4L109.7,193.6L118.4,191.2L127.1,182.8L135.8,173.2L144.5,160.0L153.2,140.2L161.9,124.0L170.6,106.0L179.3,95.8L188.0,90.4L196.8,88.6L205.5,87.4L214.2,89.2L222.9,88.0L231.6,89.8L240.3,91.0L249.0,88.0L257.7,92.2L266.4,85.6L275.1,94.0L283.8,88.0L292.5,92.2L301.2,93.4L310.0,97.0L318.7,101.2L327.4,103.6L336.1,98.8L344.8,93.4L353.5,85.0L362.2,79.0L370.9,75.4L379.6,81.4L388.3,94.0L397.0,104.2L405.8,114.4L414.5,121.0L423.2,126.4L431.9,121.6L440.6,114.4L449.3,121.0"/>
@@ -162,14 +171,14 @@
               <rect class="band" x="0" y="4" width="14" height="10"/><text x="19" y="13">90% band</text><path class="med" d="M81.4 9h14"/><text x="100.4" y="13">LightGBM median</text><path class="act" d="M206.9 9h14"/><text x="225.9" y="13">Actual</text><path class="rtel" d="M275.7 9h14"/><text x="294.7" y="13">RTE day-ahead</text>
             </svg>
           </div>
-          <figcaption id="fig4-cap"><b>Fig. 4</b> Thursday 11 December 2026, France: the served model re-run after the fact with only what was known at the issue time, noon the day before. A hard day: demand came in about 3 GW below every forecast, RTE's included. The median missed by 3.5 GW on average (RTE: 1.9 GW) and 62% of half-hours fell inside the 90% band, against 88% over the 1,018-day backtest.</figcaption>
+          <figcaption id="fig5-cap"><b>Fig. 5</b> Thursday 11 December 2026, France: the served model re-run after the fact with only what was known at the issue time, noon the day before. A hard day: demand came in about 3 GW below every forecast, RTE's included. The median missed by 3.5 GW on average (RTE: 1.9 GW) and 62% of half-hours fell inside the 90% band, against 88% over the 1,018-day backtest.</figcaption>
         </figure>
         <figure class="entry-fig">
           <div class="mat svg flow">
             <div><p class="hd">Every day</p><ol><li><b>Collect</b><span>every RTE revision, hourly</span></li><li class="key"><b>Forecast</b><span>noon D-1 · 13 series · q05–q95</span></li><li class="key"><b>Reconcile &amp; calibrate</b><span>regions sum to France · band tracks its misses</span></li><li><b>Alert</b><span>load off band · nuclear shortfall</span></li></ol></div>
             <div><p class="hd">Feedback loop</p><ol><li><b>Label</b><span>a verdict on each alert, in a GitHub Issue</span></li><li><b>Drift check</b><span>weekly, by weather regime</span></li><li><b>Promotion gate</b><span>28 days on a shadow track</span></li></ol><p class="back">↺ promotes the new model to Forecast</p></div>
           </div>
-          <figcaption id="fig5-cap"><b>Fig. 5</b> How it runs. Every day the service collects RTE's data, forecasts, calibrates and judges the forecasts it issued; the feedback loop labels each alert, checks drift by weather regime and promotes a new model only after 28 days on a shadow track.</figcaption>
+          <figcaption id="fig6-cap"><b>Fig. 6</b> How it runs. Every day the service collects RTE's data, forecasts, calibrates and judges the forecasts it issued; the feedback loop labels each alert, checks drift by weather regime and promotes a new model only after 28 days on a shadow track.</figcaption>
         </figure>
       </div>
         <div>
