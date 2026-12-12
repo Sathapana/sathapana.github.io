@@ -263,6 +263,18 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .dayplot .rtel { stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .entry-fig .mat.svg { background: var(--paper); padding: 14px 14px 8px; }
 
+/* Explainer videos: linked thumbnails (self-hosted, so nothing loads from YouTube until a click). */
+.videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.video .mat { display: block; background: #fcfcfa; border: 1px solid var(--hair); padding: 10px; transition: border-color 160ms ease; }
+.video .mat:hover { border-color: var(--ink); }
+.video img { display: block; width: 100%; height: auto; }
+.video h3 { margin-top: 14px; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+.video h3 a { color: var(--ink); text-decoration: none; background: linear-gradient(var(--red), var(--red)) 0 100% / 0 2px no-repeat; transition: background-size 260ms var(--ease-out); }
+.video h3 a:hover { background-size: 100% 2px; }
+.video:has(.mat:hover) h3 a { background-size: 100% 2px; }
+.video .meta { margin: 6px 0 0; line-height: 1.45; }
+.video .meta a { color: var(--ink-2); }
+
 /* Experience: a ruled table of positions */
 .positions { list-style: none; margin: 0; padding: 0; }
 .position { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 8px 56px; padding: 24px 0; border-top: 1px solid var(--hair); }
@@ -381,6 +393,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .profile .lead { grid-column: 1; }
   .entry.flip .entry-fig, .entry.flip .entry-figs { order: 0; }
   .entry-fig, .entry-figs { max-width: 560px; }
+  .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .position { gap: 4px; }
   /* The plate keeps its scale on phones and scrolls sideways inside its frame. */
   .spectrum.spectrum-wide { display: none; }
@@ -395,7 +408,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .archive-facts li { border-right: 0; padding-right: 0; }
 }
 @media (max-width: 560px) {
-  .lines, .index { grid-template-columns: minmax(0, 1fr); }
+  .lines, .index, .videos { grid-template-columns: minmax(0, 1fr); }
   .psi { grid-template-columns: minmax(0, 1fr); }
   .psi dt { padding: 10px 0 0; }
   .psi dd { border-top: 0; padding-top: 2px; }
@@ -429,7 +442,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   main { display: flex; flex-direction: column; }
   .title { order: 0; padding: 0; }
   #about { order: 1; } #experience { order: 2; } #projects { order: 3; } #skills { order: 4; } #education { order: 5; }
-  #contact { display: none; }
+  #contact, #videos { display: none; }
   .title h1 { font-size: 24pt; letter-spacing: -0.02em; }
   .title-grid { display: block; margin-top: 4pt; }
   .role { font-size: 11pt; margin: 0 0 3pt; }

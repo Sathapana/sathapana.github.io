@@ -120,7 +120,7 @@ components:
 
 **Creative North Star: "The Atlas Plate"**
 
-The site is set like a printed atlas of spectra. Bright coated paper, black ink, thin rules. Every section is a numbered plate with its folio ("Plate II" … "Plate VI"), every figure carries a "Fig. n" caption, and every result is an assigned line with its value. The career itself is drawn as Fig. 1: a single measured spectrum whose bands are positions and whose lines are degrees, with red assignment ticks keyed to a numbered line list beneath it.
+The site is set like a printed atlas of spectra. Bright coated paper, black ink, thin rules. Every section is a numbered plate with its folio ("Plate II" … "Plate VIII"), every figure carries a "Fig. n" caption, and every result is an assigned line with its value. The career itself is drawn as Fig. 1: a single measured spectrum whose bands are positions and whose lines are degrees, with red assignment ticks keyed to a numbered line list beneath it.
 
 Density is that of a reference book: generous top margins between plates, tight ruled rows inside them. Structure comes from rules, not boxes; a 2px ink rule opens a plate or the page, 1px hairlines separate rows, and nothing is rounded. Colour is spent the way a scientific plate spends it: blue only for measured traces and links, red only for assignments, emphasis and the active state. The dark theme is the negative plate (black glass, white lines), not a separate mood. The world was chosen against the developer-portfolio default it replaced (dark terminal, prompt glyphs, rows of chip-laden cards).
 
@@ -233,6 +233,9 @@ Ruled print boxes, confident and square.
 
 ### Figures
 - Raster figures sit on the figure mat (10–12px padding, hairline border, darkening to ink on hover when linked). Case-study figures are auto-numbered "Fig. n" by a CSS counter, with the number set bold ink ahead of the ink-2 caption. Figures open full size in a lightbox with a mouse; on touch devices they link to the plain PNG with a "tap to enlarge" tag.
+
+### Video thumbnails
+- Plate IV lists explainer videos as a three-column grid (two under 860px, one under 560px): each thumbnail is a self-hosted JPEG on the figure mat linking to YouTube, followed by the title (sans 700, red underline growing on hover of title or thumbnail) and a meta line (series · episode · duration). The thumbnail link is hidden from assistive tech and the tab order; the title carries the link. No iframes, so nothing loads from YouTube before a click. The plate is hidden in print.
 
 ### Results and tables
 - **Problem / Solution / Impact rows:** a two-column definition list on hairlines; the Impact label is red and its figures sans 750 tabular.
