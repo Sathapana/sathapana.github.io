@@ -145,36 +145,37 @@
       <article class="entry flip" id="gridcast">
         <figure class="entry-fig">
           <div class="mat svg">
-            <svg class="coverage" viewBox="0 0 480 160" role="img" aria-labelledby="fig4-cap">
-              <g class="gridl"><path d="M160.5 20V132M218.5 20V132M276.5 20V132M334.5 20V132M392.5 20V132M450.5 20V132"/></g>
-              <rect class="ours" x="160.5" y="28" width="102.1" height="16"/>
-              <text class="lbl" x="0" y="40">LightGBM</text><text class="on" x="257.1" y="40" text-anchor="end">0,88</text>
-              <rect class="theirs" x="160.5" y="54" width="132.2" height="16"/>
-              <text class="lbl" x="0" y="66">MSTL</text><text x="297.7" y="66">1,14</text>
-              <rect class="theirs" x="160.5" y="80" width="261.0" height="16"/>
-              <text class="lbl" x="0" y="92">Profil calendaire</text><text x="426.5" y="92">2,25</text>
-              <rect class="theirs" x="160.5" y="106" width="279.6" height="16"/>
-              <text class="lbl" x="0" y="118">Persistance t−168 h</text><text x="445.1" y="118">2,41</text>
-              <path class="nom" d="M276.5 14V136"/>
-              <text x="160.5" y="152" text-anchor="middle">0</text><text x="218.5" y="152" text-anchor="middle">0,5</text><text x="276.5" y="152" text-anchor="middle">1</text><text x="334.5" y="152" text-anchor="middle">1,5</text><text x="392.5" y="152" text-anchor="middle">2</text><text x="450.5" y="152" text-anchor="middle">2,5</text>
-              <text x="276.5" y="10" text-anchor="middle">prévision J-1 RTE = 1</text>
+            <svg class="coverage" viewBox="0 0 480 180" role="img" aria-labelledby="fig4-cap">
+              <g class="gridl"><path d="M160.5 18V68M257.2 18V68M353.8 18V68M450.5 18V68M160.5 110V160M233 110V160M305.5 110V160M378 110V160M450.5 110V160"/></g>
+              <rect class="band" x="412.8" y="108" width="17.4" height="54"/>
+              <rect class="ours" x="160.5" y="22" width="168.2" height="16"/><text class="on" x="323.7" y="34" text-anchor="end">0,87</text>
+              <rect class="theirs" x="160.5" y="46" width="218.5" height="16"/><text x="384.0" y="58">1,13</text>
+              <path class="nom" d="M353.8 16V70"/>
+              <rect class="ours" x="160.5" y="114" width="255.2" height="16"/><text class="on" x="410.7" y="126" text-anchor="end">88 %</text>
+              <rect class="theirs" x="160.5" y="138" width="217.5" height="16"/><text x="383.0" y="150">75 %</text>
+              <text class="ttl" x="0" y="11">Erreur rapportée à RTE (rapport des MAE)</text><text x="353.8" y="11" text-anchor="middle">prévision J-1 RTE = 1</text>
+              <text class="lbl" x="0" y="34">LightGBM (en service)</text><text class="lbl" x="0" y="58">MSTL (référence)</text>
+              <text x="160.5" y="82" text-anchor="middle">0</text><text x="257.2" y="82" text-anchor="middle">0,5</text><text x="353.8" y="82" text-anchor="middle">1</text><text x="450.5" y="82" text-anchor="middle">1,5</text>
+              <text class="ttl" x="0" y="103">Couverture de l'intervalle à 90 %</text><text x="421.5" y="103" text-anchor="middle">cible 87–93 %</text>
+              <text class="lbl" x="0" y="126">Calibré (en service)</text><text class="lbl" x="0" y="150">Quantiles bruts</text>
+              <text x="160.5" y="174" text-anchor="middle">0 %</text><text x="233.0" y="174" text-anchor="middle">25 %</text><text x="305.5" y="174" text-anchor="middle">50 %</text><text x="378.0" y="174" text-anchor="middle">75 %</text><text x="450.5" y="174" text-anchor="middle">100 %</text>
             </svg>
           </div>
-          <figcaption id="fig4-cap"><b>Fig. 4</b> Erreur de la prévision J-1 pour la France rapportée à celle de la prévision de RTE (rapport des erreurs absolues moyennes ; sous 1, mieux que RTE), backtest de février 2024 à novembre 2026 avec la météo telle qu'elle était prévue à l'époque.</figcaption>
+          <figcaption id="fig4-cap"><b>Fig. 4</b> Backtest de février 2024 à novembre 2026, France, avec la météo telle qu'elle était prévue à l'époque. En haut : erreur rapportée à celle de la prévision J-1 de RTE (rapport des erreurs absolues moyennes ; sous 1, mieux que RTE). En bas : part des demi-heures dans l'intervalle à 90 % nominal, avant et après calibration.</figcaption>
         </figure>
         <div>
-          <h3><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">gridcast : prévision de consommation J-1 du réseau électrique français</a></h3>
+          <h3><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">gridcast : la consommation électrique de demain en France, avec une incertitude calibrée</a></h3>
           <p class="meta">Projet MLOps personnel, en cours · 2026</p>
           <dl class="psi">
             <dt>Problème</dt>
-            <dd>RTE publie la consommation électrique française en quasi temps réel, mais écrase ces valeurs sur place, sans historique des versions. Une prévision évaluée sur les valeurs consolidées publiées plus tard utilise des données qui n'existaient pas au moment où elle aurait été émise : sa précision paraît meilleure qu'elle ne l'est.</dd>
+            <dd>Planifier le réseau pour le lendemain demande de savoir, pour chaque demi-heure, combien d'électricité la France consommera et à quel point se fier à ce chiffre. RTE publie une seule prévision J-1 nationale, sans prévision régionale, sans intervalle d'incertitude et sans alerte quand la consommation dérive, alors qu'elle varie avec la température, les jours fériés et les changements d'heure.</dd>
             <dt>Solution</dt>
-            <dd>Une chaîne MLOps de bout en bout sur données ouvertes. Un collecteur horaire sur GitHub Actions archive chaque révision dans un dataset Hugging Face ; un entrepôt dbt sur Postgres reconstitue les données telles qu'elles étaient connues à tout instant ; des modèles MSTL et LightGBM quantiles pour la France et ses 12 régions sont évalués en backtest et suivis dans MLflow. Un job quotidien émet à midi la prévision du lendemain, un service FastAPI la sert, et le rejeu de 7 journées difficiles (changements d'heure, jours fériés, vagues de froid) tourne en CI.</dd>
+            <dd>Une prévision probabiliste pour la France et ses 12 régions, émise chaque jour à midi pour les 48 demi-heures du lendemain. Des modèles LightGBM quantiles utilisent la météo telle qu'elle était prévue ; les régions sont réconciliées pour que leur somme égale la France, et l'intervalle à 90 % de chaque région est calibré sur ses propres erreurs récentes (conformal glissant). Une alerte ne se déclenche que si la consommation sort de l'intervalle d'au moins sa largeur : 0,9 alerte par 30 jours ordinaires en backtest, aucune les jours de changement d'heure ou fériés. Le tout tourne comme un service : un job quotidien GitHub Actions publie sur Hugging Face, FastAPI sert la prévision, MLflow suit les modèles, et chaque donnée est archivée révision par révision, pour que les backtests n'utilisent que ce qui était connu à l'émission.</dd>
             <dt>Impact</dt>
-            <dd>Sur 1 034 jours de backtest, l'erreur du modèle LightGBM pour la France vaut <strong>0,88×</strong> celle de la prévision J-1 de RTE (MAE de <strong>1 135</strong> contre <strong>1 284 MW</strong>), un gain acquis surtout l'été ; RTE reste meilleur d'environ 15 % l'hiver. Ses intervalles bruts à 90 % ne couvrent que <strong>75 %</strong> : la calibration est la prochaine étape.</dd>
+            <dd>Sur 1 018 jours de backtest, l'erreur pour la France vaut <strong>0,87×</strong> celle de la prévision J-1 de RTE (MAE de <strong>1 115</strong> contre <strong>1 284 MW</strong>), et les intervalles à 90 % contiennent <strong>88 %</strong> des demi-heures (cible 87–93 % ; quantiles bruts 75 %), 88–89 % dans chaque région. RTE reste meilleur l'hiver, et la couverture tombe à 78 % la semaine de Noël.</dd>
           </dl>
-          <p class="keywords"><b>Mots-clés</b> Prévision de séries temporelles · Régression quantile · LightGBM · MSTL · dbt · MLflow · FastAPI · Versionnage des données · Énergie</p>
-          <p class="links"><a class="go" href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/fr-grid-archive" target="_blank" rel="noopener">Hugging Face</a></p>
+          <p class="keywords"><b>Mots-clés</b> Prévision probabiliste · Régression quantile · Prédiction conforme · Réconciliation hiérarchique · LightGBM · MLOps · Énergie</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/SathapanaC/fr-grid-model" target="_blank" rel="noopener">Modèle</a><a href="https://huggingface.co/datasets/SathapanaC/fr-grid-archive" target="_blank" rel="noopener">Archive des prévisions</a></p>
         </div>
       </article>
     </section>

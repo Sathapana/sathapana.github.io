@@ -245,6 +245,8 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .coverage .ours { fill: var(--trace); }
 .coverage .theirs { fill: var(--ink-2); opacity: 0.55; }
 .coverage text.on { fill: var(--paper); font-weight: 600; }
+.coverage .band { fill: var(--trace); opacity: 0.14; }
+.coverage text.ttl { font-size: 12px; font-weight: 600; fill: var(--ink); }
 .entry-fig .mat.svg { background: var(--paper); padding: 14px 14px 8px; }
 
 /* Experience: a ruled table of positions */

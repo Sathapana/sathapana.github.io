@@ -213,37 +213,38 @@
       <article class="entry flip" id="gridcast">
         <figure class="entry-fig">
           <div class="mat svg">
-            <svg class="coverage" viewBox="0 0 480 160" role="img" aria-labelledby="fig3-cap">
-              <g class="gridl"><path d="M160.5 20V132M218.5 20V132M276.5 20V132M334.5 20V132M392.5 20V132M450.5 20V132"/></g>
-              <rect class="ours" x="160.5" y="28" width="102.1" height="16"/>
-              <text class="lbl" x="0" y="40">LightGBM</text><text class="on" x="257.1" y="40" text-anchor="end">0.88</text>
-              <rect class="theirs" x="160.5" y="54" width="132.2" height="16"/>
-              <text class="lbl" x="0" y="66">MSTL</text><text x="297.7" y="66">1.14</text>
-              <rect class="theirs" x="160.5" y="80" width="261.0" height="16"/>
-              <text class="lbl" x="0" y="92">Calendar band</text><text x="426.5" y="92">2.25</text>
-              <rect class="theirs" x="160.5" y="106" width="279.6" height="16"/>
-              <text class="lbl" x="0" y="118">Persistence t−168h</text><text x="445.1" y="118">2.41</text>
-              <path class="nom" d="M276.5 14V136"/>
-              <text x="160.5" y="152" text-anchor="middle">0</text><text x="218.5" y="152" text-anchor="middle">0.5</text><text x="276.5" y="152" text-anchor="middle">1</text><text x="334.5" y="152" text-anchor="middle">1.5</text><text x="392.5" y="152" text-anchor="middle">2</text><text x="450.5" y="152" text-anchor="middle">2.5</text>
-              <text x="276.5" y="10" text-anchor="middle">RTE day-ahead = 1</text>
+            <svg class="coverage" viewBox="0 0 480 180" role="img" aria-labelledby="fig3-cap">
+              <g class="gridl"><path d="M160.5 18V68M257.2 18V68M353.8 18V68M450.5 18V68M160.5 110V160M233 110V160M305.5 110V160M378 110V160M450.5 110V160"/></g>
+              <rect class="band" x="412.8" y="108" width="17.4" height="54"/>
+              <rect class="ours" x="160.5" y="22" width="168.2" height="16"/><text class="on" x="323.7" y="34" text-anchor="end">0.87</text>
+              <rect class="theirs" x="160.5" y="46" width="218.5" height="16"/><text x="384.0" y="58">1.13</text>
+              <path class="nom" d="M353.8 16V70"/>
+              <rect class="ours" x="160.5" y="114" width="255.2" height="16"/><text class="on" x="410.7" y="126" text-anchor="end">88%</text>
+              <rect class="theirs" x="160.5" y="138" width="217.5" height="16"/><text x="383.0" y="150">75%</text>
+              <text class="ttl" x="0" y="11">Error relative to RTE (MAE ratio)</text><text x="353.8" y="11" text-anchor="middle">RTE day-ahead = 1</text>
+              <text class="lbl" x="0" y="34">LightGBM (served)</text><text class="lbl" x="0" y="58">MSTL baseline</text>
+              <text x="160.5" y="82" text-anchor="middle">0</text><text x="257.2" y="82" text-anchor="middle">0.5</text><text x="353.8" y="82" text-anchor="middle">1</text><text x="450.5" y="82" text-anchor="middle">1.5</text>
+              <text class="ttl" x="0" y="103">Coverage of the 90% band</text><text x="421.5" y="103" text-anchor="middle">target 87–93%</text>
+              <text class="lbl" x="0" y="126">Calibrated (served)</text><text class="lbl" x="0" y="150">Raw quantiles</text>
+              <text x="160.5" y="174" text-anchor="middle">0%</text><text x="233.0" y="174" text-anchor="middle">25%</text><text x="305.5" y="174" text-anchor="middle">50%</text><text x="378.0" y="174" text-anchor="middle">75%</text><text x="450.5" y="174" text-anchor="middle">100%</text>
             </svg>
           </div>
-          <figcaption id="fig3-cap"><b>Fig. 3</b> Day-ahead forecast error for France relative to RTE's own forecast (ratio of mean absolute errors; below 1 beats RTE), backtest February 2024 – November 2026 with weather as it was forecast at the time.</figcaption>
+          <figcaption id="fig3-cap"><b>Fig. 3</b> Backtest February 2024 – November 2026, France, with weather as it was forecast at the time. Top: error relative to RTE's own day-ahead forecast (ratio of mean absolute errors; below 1 beats RTE). Bottom: share of half-hours inside the nominal 90% band, before and after calibration.</figcaption>
         </figure>
         <div>
-          <h3><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">gridcast: day-ahead load forecasting for the French grid</a></h3>
+          <h3><a href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">gridcast: tomorrow's electricity demand in France, with calibrated uncertainty</a></h3>
           <p class="meta">Personal MLOps project, in progress · 2026</p>
-          <p class="print-only cv-url">github.com/Sathapana/french-power-grid-mlops · huggingface.co/datasets/SathapanaC/fr-grid-archive</p>
+          <p class="print-only cv-url">github.com/Sathapana/french-power-grid-mlops · huggingface.co/SathapanaC/fr-grid-model</p>
           <dl class="psi">
             <dt>Problem</dt>
-            <dd>RTE publishes French electricity load in near real time but overwrites those figures in place, with no version history. A forecast backtested on the later, consolidated values uses data that did not exist when it would have been issued, so its accuracy looks better than it is.</dd>
+            <dd>Planning the grid for tomorrow means knowing, for every half-hour, how much electricity France will use and how far to trust that number. RTE publishes one national day-ahead figure, with no regional forecast, no uncertainty band and no alert when demand goes off course, while demand swings with temperature, holidays and clock changes.</dd>
             <dt>Solution</dt>
-            <dd>An end-to-end MLOps pipeline on open data. An hourly collector on GitHub Actions archives every revision to a Hugging Face dataset; a dbt warehouse on Postgres rebuilds the data as it was known at any moment; MSTL and LightGBM quantile models for France and its 12 regions are backtested and tracked in MLflow. A daily job issues the next day's forecast at noon, a FastAPI service serves it, and replays of 7 hard days (DST changes, holidays, cold spells) run in CI.</dd>
+            <dd>A probabilistic forecast for France and its 12 regions, issued each day at noon for the next day's 48 half-hours. LightGBM quantile models use weather as it was forecast at the time; the regions are reconciled so they add up to France, and each region's 90% band is calibrated on its own recent errors (rolling conformal). An alert fires only when demand leaves the band by a full band width: 0.9 alerts per 30 ordinary days in the backtest, none on clock-change days or holidays. It runs as a service: a daily GitHub Actions job publishes to Hugging Face, FastAPI serves the forecast, MLflow tracks the models, and every input is archived revision by revision, so backtests use only what was known at issue time.</dd>
             <dt>Impact</dt>
-            <dd>Over 1,034 backtest days, the LightGBM model's error for France is <strong>0.88×</strong> that of RTE's own day-ahead forecast (MAE <strong>1,135</strong> vs <strong>1,284 MW</strong>), mostly gained in summer; RTE is still about 15% better in winter. Its raw 90% intervals cover only <strong>75%</strong>, so calibration comes next.</dd>
+            <dd>Over 1,018 backtest days, the error for France is <strong>0.87×</strong> that of RTE's own day-ahead forecast (MAE <strong>1,115</strong> vs <strong>1,284 MW</strong>), and the 90% bands hold <strong>88%</strong> of half-hours (target 87–93%; raw quantiles 75%), 88–89% in every region. RTE is still better in winter, and coverage falls to 78% in Christmas week.</dd>
           </dl>
-          <p class="keywords"><b>Keywords</b> Time-series forecasting · Quantile regression · LightGBM · MSTL · dbt · MLflow · FastAPI · Data versioning · Energy</p>
-          <p class="links"><a class="go" href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/fr-grid-archive" target="_blank" rel="noopener">Hugging Face</a></p>
+          <p class="keywords"><b>Keywords</b> Probabilistic forecasting · Quantile regression · Conformal prediction · Hierarchical reconciliation · LightGBM · MLOps · Energy</p>
+          <p class="links"><a class="go" href="https://github.com/Sathapana/french-power-grid-mlops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/SathapanaC/fr-grid-model" target="_blank" rel="noopener">Model</a><a href="https://huggingface.co/datasets/SathapanaC/fr-grid-archive" target="_blank" rel="noopener">Forecast archive</a></p>
         </div>
       </article>
 
@@ -355,7 +356,7 @@
       <div class="index">
         <div>
           <h3>Core data science &amp; modelling</h3>
-          <ul><li>Interpretability (SHAP)</li><li>Anomaly detection</li><li>Time series &amp; probabilistic forecasting</li><li>LightGBM</li><li>Survival analysis</li><li>Calibration</li><li>Uncertainty quantification</li><li>Bootstrap &amp; simulation</li><li>Nonlinear least squares</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li></ul>
+          <ul><li>Interpretability (SHAP)</li><li>Anomaly detection</li><li>Time series &amp; probabilistic forecasting</li><li>LightGBM</li><li>Survival analysis</li><li>Calibration &amp; conformal prediction</li><li>Uncertainty quantification</li><li>Bootstrap &amp; simulation</li><li>Nonlinear least squares</li><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li></ul>
         </div>
         <div>
           <h3>LLM &amp; agentic systems</h3>
