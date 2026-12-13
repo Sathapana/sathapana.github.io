@@ -91,8 +91,8 @@
         </article>
         <article class="tile">
           <span class="tile-label">Risk overlay · holdout</span>
-          <span class="tile-value good">+3.0 pt CVaR 5%</span>
-          <p class="tile-note">Excluding each day's riskiest decile (E2) cuts tail losses, CI [+2.4, +3.7]. Risk reduction only: no rule makes money.</p>
+          <span class="tile-value good">+3.01 pt CVaR 5%</span>
+          <p class="tile-note">Excluding each day's riskiest decile (E2) cuts tail losses, CI [+2.40, +3.75]. Risk reduction only: no rule makes money.</p>
         </article>
         <article class="tile">
           <span class="tile-label">Pending</span>
@@ -121,22 +121,25 @@
       </div>
       <div class="prose">
         <p><strong>The bar to beat (B2):</strong> a HAR volatility forecast, fed into a Monte-Carlo first-passage simulation of a driftless random walk, then recalibrated per horizon with a logistic layer. If 22 technical features can't beat that, the honest conclusion is that crash risk here is a volatility question.</p>
-        <p class="muted">Kaplan-Meier, development years: E1 hits 9.8% of penny landmarks within 20 bars, but also 11.3% of a mid-cap reference set, so a volatility-scaled crash is not a penny phenomenon. E2 hits 21.4% of penny landmarks against 3.4% of mid-caps.</p>
       </div>
+      <figure>
+        <div class="fig-frame"><a class="fig-zoom" href="img/km_penny_vs_midcap.png"><img src="img/km_penny_vs_midcap.png" alt="Kaplan-Meier 20-bar crash probability curves comparing US penny stocks against a mid-cap reference set on development data. For E1, penny stocks sit at 9.8 percent and mid-caps at 11.3 percent; for E2, penny stocks reach 21.4 percent against 3.4 percent for mid-caps." loading="lazy" width="1500" height="600"></a></div>
+        <figcaption>Kaplan-Meier crash probability on development years (2016–2022). E1 hits 9.8% [7.7, 12.2] of penny landmarks within 20 bars, vs 11.3% [8.8, 14.3] of a mid-cap reference set, so a volatility-scaled crash is not a penny phenomenon. E2 hits 21.4% [17.8, 25.1] of penny landmarks against 3.4% [2.0, 5.2] of mid-caps.</figcaption>
+      </figure>
     </section>
 
     <section id="method" class="plate wrap">
       <header class="plate-head"><h2>Design: built to avoid fooling myself</h2></header>
       <figure>
         <div class="fig-frame"><a class="fig-zoom" href="img/fig_timeline.png"><img src="img/fig_timeline.png" alt="Timeline of the four time-ordered splits: development 2016 to 2022 with walk-forward test years 2018 to 2022, validation 2023 to 2024, Test A 2025 to October 2026, and Test B forward from late October 2026." loading="lazy" width="1113" height="384"></a></div>
-        <figcaption>Time-ordered splits, never random. Landmarks whose 20-bar window crosses a boundary are purged, with a 20-bar embargo. Validation and Test A were each run exactly once.</figcaption>
+        <figcaption>Time-ordered splits, never random: 260,131 walk-forward development landmarks (6.83M person-period rows), 115,203 on validation, and 102,248 on Test A. Landmarks whose 20-bar window crosses a boundary are purged, with a 20-bar embargo. Validation and Test A were each run exactly once.</figcaption>
       </figure>
       <div class="prose">
         <ul>
-          <li><strong>Frozen specification.</strong> Universe, events, 22 features, models, metric and decision rule were written down and tagged in git before any model saw validation data. Design questions were settled by experiments on development data only, each with its decision rule written before it ran.</li>
+          <li><strong>Frozen specification.</strong> Universe, events, 22 features (15 price/volume/regime, 4 TA-Lib indicators, 3 volatility-dynamics), models, metric and decision rule were written down and tagged in git before any model saw validation data. Design questions were settled by experiments on development data only, each with its decision rule written before it ran.</li>
           <li><strong>Point-in-time data.</strong> Universe membership uses the as-traded price and liquidity; returns and events use split-adjusted prices. Series are cut at gaps and ticker reuse, so nothing rolls across a cut. Every feature passes a truncation test: deleting data after <span class="math">t</span> leaves it unchanged.</li>
           <li><strong>One decision rule.</strong> A model "adds value" only if the 95% calendar-month block-bootstrap CI of its paired IPCW Brier difference vs B2 (at k = 20) lies entirely below 0 <strong>and</strong> its calibration slope lies in [0.8, 1.2].</li>
-          <li><strong>Every trial logged.</strong> 68 model trials with their commit hash, including 4 invalidated by a row-order bug in stratified Cox predictions, which I found on development and kept in the log.</li>
+          <li><strong>Every trial logged.</strong> 68 pre-registered model trials (plus 14 in the XGBoost extension) with their commit hash, including 4 invalidated by a row-order bug in stratified Cox predictions, which I found on development and kept in the log.</li>
           <li><strong>No refit.</strong> Models fitted on 2016–22 are scored as-is on later periods, a strict choice made before the holdout.</li>
         </ul>
       </div>
@@ -180,11 +183,11 @@
           </tbody>
         </table>
       </div>
-      <p class="muted prose">B2's own Brier on Test A: 0.06098 (E1) and 0.21480 (E2). Uno's C on Test A, E1: B2 0.638, Cox 0.655, XGBoost 0.682. Observed E2 rate climbed from 24% (development) to 28% (validation) to 37% (Test A).</p>
+      <p class="muted prose">B2's own Brier on Test A: 0.06098 (E1) and 0.21480 (E2). Uno's C on Test A — E1: B2 0.638, Cox 0.655, XGBoost 0.682; E2: B2 0.662, discrete-time hazard 0.671, XGBoost 0.689. Observed E2 rate climbed from 24% (development) to 28% (validation) to 37% (Test A).</p>
 
       <figure>
         <div class="fig-frame"><a class="fig-zoom" href="img/fig_skill_decomposition.png"><img src="img/fig_skill_decomposition.png" alt="Stacked bars of Brier skill over the constant Kaplan-Meier forecast, split into B2, level 2 and XGBoost layers. E1 totals 3.5 and 4.3 percent; E2 totals 13.3 and 21.4 percent, mostly from B2." loading="lazy" width="1218" height="480"></a></div>
-        <figcaption>Where the skill comes from. Most of it is the volatility forecast (blue). Features add a slice on top, and boosted trees add a bit more. E1 stays nearly unpredictable: 3.5–4.3% Brier skill in total.</figcaption>
+        <figcaption>Where the skill comes from. For E2, roughly 69–76% of the total Brier skill comes from the volatility forecast (blue), with the remaining 24–31% from features and boosted trees. E1 stays nearly unpredictable: 3.5–4.3% Brier skill in total.</figcaption>
       </figure>
 
       <h3 class="subtitle">What the features carry</h3>
@@ -205,7 +208,7 @@
       </div>
       <figure>
         <div class="fig-frame"><a class="fig-zoom" href="img/fig_overlay_cvar.png"><img src="img/fig_overlay_cvar.png" alt="Change in CVaR 5 percent for each exclusion rule on validation and Test A. Exclusions by the E1 Cox model or by B2 hover around zero; exclusions by the E2 hazard improve CVaR by about 3 points versus R1 and about 4 points versus R0." loading="lazy" width="1333" height="580"></a></div>
-        <figcaption>Excluding by predicted E1 risk, the pre-registered primary rule, does nothing on either period. Excluding by predicted E2 risk cuts tail losses on both. That rule was chosen after validation and confirmed on the holdout.</figcaption>
+        <figcaption>Excluding by predicted E1 risk, the pre-registered primary rule, does nothing on either period (−0.08 pt on validation, −0.06 pt on Test A). Excluding by predicted E2 risk cuts tail losses on both: +2.70 pt [+2.19, +3.30] on validation and +3.01 pt [+2.40, +3.75] on Test A. That rule was chosen after validation and confirmed on the holdout.</figcaption>
       </figure>
       <div class="table-wrap">
         <table>
@@ -249,9 +252,10 @@
         <p><strong>Next:</strong> Test B, landmarks from 2026-10-22 to 2027-04-30, scored once with the same fitted models and rules. Then random survival forests, DeepSurv and WTTE-RNN as a comparison (protocol already committed, runs on Google Colab), and point-in-time SEC EDGAR fundamentals under a separate pre-registration.</p>
       </div>
       <ul class="chips">
-        <li class="chip">Python</li><li class="chip">uv</li><li class="chip">pandas</li><li class="chip">lifelines</li>
+        <li class="chip">Python</li><li class="chip">uv</li><li class="chip">pandas</li><li class="chip">Parquet</li>
+        <li class="chip">lifelines</li><li class="chip">scikit-survival</li><li class="chip">statsmodels</li>
         <li class="chip">IPCW Brier · Uno's C</li><li class="chip">Block bootstrap</li><li class="chip">XGBoost (GPU)</li><li class="chip">SHAP</li>
-        <li class="chip">TA-Lib</li><li class="chip">Alpaca SIP data</li><li class="chip">pytest</li><li class="chip">Google Colab</li>
+        <li class="chip">PyTorch</li><li class="chip">TA-Lib</li><li class="chip">Alpaca SIP data</li><li class="chip">pytest</li><li class="chip">ruff</li><li class="chip">Google Colab</li>
       </ul>
     </section>
   </main>
