@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Check that a project's claim is one claim, not three copies that drifted.
+
+The same Problem / Solution / Impact text is written into three places:
+
+    index.html                                 the homepage card (also the CV)
+    projects/index.html                        the catalogue card
+    projects/<slug>/index.html                 the case study head
+
+and the two cards again in French. Nothing in the build compares them, so a
+correction made in one place leaves the others asserting the old figure — the
+failure mode that put "590,000 stock-days" and "70–90%" on a printed CV after
+the cards had been fixed.
+
+    python tools/check_claims.py            # exit 1 on any divergence
+
+Stdlib only, like the rest of tools/.
+"""
+from __future__ import annotations
+
+import html
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# case-study pages that mirror a homepage card
+CASE_STUDIES = {
+    "greenhouse": "projects/greenhouse-anomaly-detection/index.html",
+    "penny": "projects/penny-stock-survival/index.html",
+}
+
+
+def text(node: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", node))).strip()
+
+
+def cards(path: Path) -> dict[str, list[str]]:
+    """Problem / Solution / Impact of every <article id=...> in the file."""
+    if not path.exists():
+        return {}
+    source = path.read_text(encoding="utf-8")
+    out: dict[str, list[str]] = {}
+    for m in re.finditer(r'<article[^>]*\bid="([a-z0-9-]+)"[^>]*>(.*?)</article>', source, re.S):
+        out[m.group(1)] = [text(d) for d in re.findall(r"<dd>(.*?)</dd>", m.group(2), re.S)]
+    return out
+
+
+def head(path: Path) -> list[str]:
+    """The case-study head: the dd list before the first <section> after the header."""
+    if not path.exists():
+        return []
+    source = path.read_text(encoding="utf-8")
+    m = re.search(r"<dl class=\"psi[^\"]*\">(.*?)</dl>", source, re.S)
+    return [text(d) for d in re.findall(r"<dd>(.*?)</dd>", m.group(1), re.S)] if m else []
+
+
+def compare(label: str, a: list[str], b: list[str], problems: list[str]) -> None:
+    if not a or not b:
+        problems.append(f"{label}: one side is missing the card ({len(a)} vs {len(b)} fields)")
+        return
+    for i, (x, y) in enumerate(zip(a, b)):
+        if x != y:
+            field = ("Problem", "Solution", "Impact")[i] if i < 3 else f"dd{i}"
+            problems.append(f"{label} {field}:\n    A: {x[:200]}\n    B: {y[:200]}")
+
+
+def main() -> int:
+    problems: list[str] = []
+    home = cards(ROOT / "index.html")
+    catalog = cards(ROOT / "projects/index.html")
+    home_fr = cards(ROOT / "fr/index.html")
+    catalog_fr = cards(ROOT / "fr/projects/index.html")
+
+    for pid in home:
+        compare(f"{pid} home/catalog", home[pid], catalog.get(pid, []), problems)
+        if pid in CASE_STUDIES:
+            compare(f"{pid} home/case-study", home[pid], head(ROOT / CASE_STUDIES[pid]), problems)
+
+    for pid in home_fr:
+        compare(f"{pid} FR home/catalog", home_fr[pid], catalog_fr.get(pid, []), problems)
+
+    if problems:
+        print(f"{len(problems)} divergence(s) — the same claim is written more than once:\n")
+        for p in problems:
+            print("  " + p + "\n")
+        return 1
+
+    print(f"claims consistent: {len(home)} English cards x 2 pages, {len(home_fr)} French x 2 pages")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
