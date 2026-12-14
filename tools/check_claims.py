@@ -122,4 +122,13 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Exit codes are part of the contract: 0 consistent, 1 divergence with a
+    # valid payload, 2 the tool itself broke. A consumer must not read a
+    # divergence (1) as a crash, nor a crash (2) as an empty pass.
+    try:
+        sys.exit(main())
+    except Exception:  # noqa: BLE001 — reported, not swallowed
+        import traceback
+
+        traceback.print_exc()
+        sys.exit(2)
