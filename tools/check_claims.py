@@ -73,27 +73,35 @@ def main() -> int:
     catalog = cards(ROOT / "projects/index.html")
     home_fr = cards(ROOT / "fr/index.html")
     catalog_fr = cards(ROOT / "fr/projects/index.html")
+    heads = {pid: head(ROOT / path) for pid, path in CASE_STUDIES.items()}
 
     for pid in home:
         compare(f"{pid} home/catalog", home[pid], catalog.get(pid, []), problems)
         if pid in CASE_STUDIES:
-            compare(f"{pid} home/case-study", home[pid], head(ROOT / CASE_STUDIES[pid]), problems)
+            compare(f"{pid} home/case-study", home[pid], heads[pid], problems)
 
     for pid in home_fr:
         compare(f"{pid} FR home/catalog", home_fr[pid], catalog_fr.get(pid, []), problems)
 
     # --json PATH (or '-' for stdout): the machine interface other tools read.
     # Editing this shape breaks them, so it carries a schema number.
+    # schema 2 keys by page as well as language: the catalogue cards and the
+    # case-study heads carry sentences that exist nowhere else, and a consumer
+    # that only sees the homepage copy is checking less than it thinks.
     if "--json" in argv:
         import json
 
         i = argv.index("--json")
         target = argv[i + 1] if len(argv) > i + 1 else "-"
         payload = {
-            "schema": 1,
+            "schema": 2,
             "consistent": not problems,
             "problems": problems,
-            "cards": {"en": home, "fr": home_fr},
+            "pages": {
+                "home": {"en": home, "fr": home_fr},
+                "catalog": {"en": catalog, "fr": catalog_fr},
+                "case-study": {"en": heads},
+            },
         }
         blob = json.dumps(payload, ensure_ascii=False, indent=1)
         if target == "-":
@@ -108,7 +116,8 @@ def main() -> int:
             print("  " + p + "\n")
         return 1
 
-    print(f"claims consistent: {len(home)} English cards x 2 pages, {len(home_fr)} French x 2 pages")
+    rows = sum(len(c) for langs in ({"en": home, "fr": home_fr}, {"en": catalog, "fr": catalog_fr}, {"en": heads}) for c in langs.values())
+    print(f"claims consistent: {rows} rows — home {len(home)}×2, catalog {len(catalog)}×2, case-study {len(heads)}")
     return 0
 
 
