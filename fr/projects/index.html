@@ -125,7 +125,7 @@
               <text x="407.5" y="10" text-anchor="middle">nominal 95 %</text>
             </svg>
           </div>
-          <figcaption id="fig3-cap"><b>Fig. 3</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab, 70–86 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
+          <figcaption id="fig3-cap"><b>Fig. 3</b> Couverture des intervalles à 95 % nominal de l'alpha de Krippendorff en simulation : 93–95 % pour reliability-lab sur unités indépendantes, 70–86 % pour les intervalles KALPHA classiques dès trois annotateurs.</figcaption>
         </figure>
         <figure class="entry-fig">
           <div class="mat svg flow">
@@ -144,7 +144,7 @@
             <dt>Solution</dt>
             <dd>Une bibliothèque Python open source publiée sur PyPI, qui intègre l'alpha dans tout le protocole d'étude, du statut de chaque annotation à la porte de CI. Elle couvre aussi les traces de juges LLM (répétabilité, robustesse au prompt et à l'ordre, biais de position), la planification de la taille d'échantillon et les découpages respectant les groupes ; AC1 de Gwet, kappa et ICC sont calculés sous les mêmes déclarations.</dd>
             <dt>Impact</dt>
-            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong>), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–86 %</strong> dès trois annotateurs. Testée en intégration continue sur 3 systèmes et Python 3.11–3.13 (6 combinaisons).</dd>
+            <dd>Ses intervalles à 95 % tiennent en simulation (couverture de <strong>93–95 %</strong> sur unités indépendantes), là où les intervalles KALPHA classiques sont trop étroits et ne couvrent que <strong>70–86 %</strong> dès trois annotateurs. Testée en intégration continue sur 3 systèmes et Python 3.11–3.13 (6 combinaisons).</dd>
           </dl>
           <p class="keywords"><b>Mots-clés</b> Alpha de Krippendorff · Fiabilité inter-annotateurs · LLM-as-a-judge · Bootstrap · Test de non-infériorité · Simulation · Package Python</p>
           <p class="links"><a class="go" href="https://github.com/Sathapana/reliability-lab" target="_blank" rel="noopener">Code</a><a href="https://pypi.org/project/reliability-lab/" target="_blank" rel="noopener">PyPI</a><a href="https://sathapana.github.io/reliability-lab/" target="_blank" rel="noopener">Docs</a><a href="https://huggingface.co/spaces/SathapanaC/reliability-lab" target="_blank" rel="noopener">Hugging Face</a><a href="https://www.youtube.com/watch?v=ObUOOHngaOM" target="_blank" rel="noopener">Vidéo explicative (en anglais)</a></p>
