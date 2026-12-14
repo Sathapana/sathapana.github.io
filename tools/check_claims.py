@@ -56,6 +56,28 @@ def head(path: Path) -> list[str]:
     return [text(d) for d in re.findall(r"<dd>(.*?)</dd>", m.group(1), re.S)] if m else []
 
 
+# An identifier is not a quantity: J-1, E2, AC1, DE440s, P.1.
+_IDENT = re.compile(r"\b[A-Za-z]{1,4}[-.]?\d+(?:\.\d+)*[a-z]?\b")
+
+
+def _canon(token: str) -> str:
+    t = token.replace("\u00a0", "").replace("\u202f", "").replace(" ", "")
+    if re.fullmatch(r"\d{1,3}(,\d{3})+", t):      # 1,018 -> 1018
+        return t.replace(",", "")
+    if re.fullmatch(r"\d+,\d{1,2}", t):           # 0,87  -> 0.87
+        return t.replace(",", ".")
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+", t):     # 1.018 -> 1018
+        return t.replace(".", "")
+    return t.rstrip(".,")
+
+
+def numbers(sentence: str) -> set[str]:
+    """The distinct quantities in a sentence, FR and EN written the same way."""
+    sentence = sentence.replace("\u00a0", " ").replace("\u202f", " ")
+    sentence = _IDENT.sub(" ", sentence)
+    return {_canon(m.group(0)) for m in re.finditer(r"\d[\d .,]*\d|\d", sentence)}
+
+
 def compare(label: str, a: list[str], b: list[str], problems: list[str]) -> None:
     if not a or not b:
         problems.append(f"{label}: one side is missing the card ({len(a)} vs {len(b)} fields)")
@@ -82,6 +104,26 @@ def main() -> int:
 
     for pid in home_fr:
         compare(f"{pid} FR home/catalog", home_fr[pid], catalog_fr.get(pid, []), problems)
+
+    # --numbers: advisory. Do the two languages state the same quantities?
+    # Advisory rather than a gate because translations legitimately differ —
+    # EN "grades 1–6" against FR "les six années" is not a defect.
+    if "--numbers" in argv:
+        diffs = []
+        for page, en_cards, fr_cards in (
+            ("home", home, home_fr),
+            ("catalog", catalog, catalog_fr),
+        ):
+            for pid, fields in en_cards.items():
+                for i, (a, b) in enumerate(zip(fields, fr_cards.get(pid, []))):
+                    na, nb = numbers(a), numbers(b)
+                    if na != nb:
+                        diffs.append(f"{page}/{pid} field{i}: EN-only {sorted(na - nb)} | FR-only {sorted(nb - na)}")
+        if diffs:
+            print("\n".join(diffs))
+        else:
+            print("EN/FR numbers agree in every card field")
+        return 1 if problems else 0
 
     # --json PATH (or '-' for stdout): the machine interface other tools read.
     # Editing this shape breaks them, so it carries a schema number.
