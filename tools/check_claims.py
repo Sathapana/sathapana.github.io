@@ -67,6 +67,7 @@ def compare(label: str, a: list[str], b: list[str], problems: list[str]) -> None
 
 
 def main() -> int:
+    argv = sys.argv[1:]
     problems: list[str] = []
     home = cards(ROOT / "index.html")
     catalog = cards(ROOT / "projects/index.html")
@@ -80,6 +81,26 @@ def main() -> int:
 
     for pid in home_fr:
         compare(f"{pid} FR home/catalog", home_fr[pid], catalog_fr.get(pid, []), problems)
+
+    # --json PATH (or '-' for stdout): the machine interface other tools read.
+    # Editing this shape breaks them, so it carries a schema number.
+    if "--json" in argv:
+        import json
+
+        i = argv.index("--json")
+        target = argv[i + 1] if len(argv) > i + 1 else "-"
+        payload = {
+            "schema": 1,
+            "consistent": not problems,
+            "problems": problems,
+            "cards": {"en": home, "fr": home_fr},
+        }
+        blob = json.dumps(payload, ensure_ascii=False, indent=1)
+        if target == "-":
+            print(blob)
+        else:
+            Path(target).write_text(blob + "\n", encoding="utf-8")
+        return 1 if problems else 0
 
     if problems:
         print(f"{len(problems)} divergence(s) — the same claim is written more than once:\n")
