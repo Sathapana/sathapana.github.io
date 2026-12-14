@@ -12,7 +12,7 @@ feats = [
  (6, "line", 2023.8, 2023.8, 92, "PhD", "Doctorat", 0),
  (7, "band", 2023.83, 2024.7, 108, "Postdoc, CNRS", "Postdoc, CNRS", 1),
  (8, "band", 2025.0, 2027.0, 46, "Data Scientist cert.", "Certif. Data Scientist", 2),
- (9, "band", 2025.5, 2027.6, 118, "AI developer, DILA", "Dév. IA, DILA", 1),
+ (9, "band", 2025.5, 2026.83, 118, "AI developer, DILA", "Dév. IA, DILA", 1),
 ]
 def comp(f, t):
     n, k, a, b, h = f[:5]

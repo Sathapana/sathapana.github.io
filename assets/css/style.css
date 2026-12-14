@@ -443,6 +443,9 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .title { order: 0; padding: 0; }
   #about { order: 1; } #experience { order: 2; } #projects { order: 3; } #skills { order: 4; } #education { order: 5; }
   #contact, #videos { display: none; }
+  /* Keep skills and education together on the last sheet: a reader who prints
+     the first two pages loses the record's tail, not a section mid-way. */
+  #skills { break-before: page; }
   .title h1 { font-size: 24pt; letter-spacing: -0.02em; }
   .title-grid { display: block; margin-top: 4pt; }
   .role { font-size: 11pt; margin: 0 0 3pt; }
