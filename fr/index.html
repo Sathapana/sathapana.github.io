@@ -274,7 +274,7 @@
             <dt>Solution</dt>
             <dd>Un détecteur « boîte blanche », une carte de contrôle MEWMA sur résidus de contexte, qui confronte le climat à ce qu'impliquent lampes, météo et consignes, et désigne la variable responsable de chaque alarme. Retenu parmi 15 détecteurs, avec un protocole figé, sur six compartiments de serre.</dd>
             <dt>Impact</dt>
-            <dd>Repère les pannes que les alarmes par capteur ne voient pas : <strong>7 pannes réelles sur 7</strong> détectées, la variable responsable désignée dans <strong>91 %</strong> des alarmes. Recalé chaque semaine, il reste à <strong>1,7 %</strong> de fausses alarmes (cible 1 %), contre <strong>41 %</strong> pour un modèle jamais recalé.</dd>
+            <dd>Repère les pannes que les alarmes par capteur ne voient pas : <strong>7 pannes réelles sur 7</strong> détectées, la variable responsable désignée dans <strong>91 %</strong> des alarmes. Recalé chaque semaine, il descend à <strong>1,7 %</strong> de fausses alarmes hors échantillon (cible 1 %) — <strong>2,7 %</strong> sur l'ensemble de la saison — contre <strong>41 %</strong> pour un modèle jamais recalé.</dd>
           </dl>
           <p class="keywords"><b>Mots-clés</b> Détection d'anomalies · Mahalanobis · MEWMA · Calibration · Explicabilité · Séries temporelles</p>
           <p class="links"><a class="go" href="../projects/greenhouse-anomaly-detection/" hreflang="en">Étude de cas (en anglais)</a><a href="https://github.com/Sathapana/Greenhouse_Plant_Growth" target="_blank" rel="noopener">Code</a></p>
@@ -294,9 +294,9 @@
             <dt>Problème</dt>
             <dd>Pour une small cap américaine volatile, un jour donné, quelle est la probabilité d'un krach dans les 20 séances suivantes, et peut-on la prédire mieux qu'une prévision de volatilité ?</dd>
             <dt>Solution</dt>
-            <dd>Une étude de survie pré-enregistrée sur 590 000 jours-actions : un modèle de hazard en temps discret sur 22 variables figées face à une référence fondée sur la prévision de volatilité, avec validation chronologique et un test final exécuté une seule fois.</dd>
+            <dd>Une étude de survie pré-enregistrée sur 589 609 jours-actions : un modèle de hazard en temps discret sur 22 variables figées face à une référence fondée sur la prévision de volatilité, avec validation chronologique et un test final exécuté une seule fois.</dd>
             <dt>Impact</dt>
-            <dd>Écarter chaque jour les 10 % d'actions que le modèle juge les plus risquées réduit de <strong>3 points</strong> la perte moyenne des 5 % de trades les plus perdants sur le test final. Cela réduit le risque, sans rapporter d'argent.</dd>
+            <dd>Écarter chaque jour le décile le plus risqué sur l'événement « krach de 30 % » réduit d'environ <strong>3 points</strong> la perte moyenne des 5 % de trades les plus perdants sur le test final, en plus d'une pondération inverse de la volatilité. Cela réduit le risque, sans rapporter d'argent.</dd>
           </dl>
           <p class="keywords"><b>Mots-clés</b> Analyse de survie · Cox PH · Hazard en temps discret · XGBoost · Calibration · Pré-enregistrement</p>
           <p class="links"><a class="go" href="../projects/penny-stock-survival/" hreflang="en">Étude de cas (en anglais)</a><a href="https://github.com/Sathapana/PennyStock_survival" target="_blank" rel="noopener">Code</a></p>

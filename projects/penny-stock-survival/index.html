@@ -74,9 +74,9 @@
         <dt>Problem</dt>
         <dd>For a volatile US small cap on a given day, what is the probability of a crash within 20 trading days, and does anything predict it better than a volatility forecast?</dd>
         <dt>Solution</dt>
-        <dd>A pre-registered survival study on 590,000 stock-days: a discrete-time hazard on 22 frozen features against a volatility-forecast baseline, with time-ordered validation and a holdout run once.</dd>
+        <dd>A pre-registered survival study on 589,609 stock-days: a discrete-time hazard on 22 frozen features against a volatility-forecast baseline, with time-ordered validation and a holdout run once.</dd>
         <dt>Impact</dt>
-        <dd>Skipping each day's 10% of stocks the model ranks riskiest cuts the average loss of the worst 5% of trades by <strong>3 points</strong> on the holdout. It reduces risk; it doesn't make money.</dd>
+        <dd>Skipping each day's riskiest decile on the 30% crash event cuts the average loss of the worst 5% of trades by about <strong>3 points</strong> on the holdout, on top of inverse-volatility weighting. It reduces risk; it doesn't make money.</dd>
       </dl>
       <div class="tiles">
         <article class="tile">

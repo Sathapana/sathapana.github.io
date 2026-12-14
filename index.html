@@ -277,7 +277,7 @@
             <dt>Solution</dt>
             <dd>A white-box detector, a MEWMA control chart on context residuals, that checks the climate against what lamps, weather and set-points imply and names the variable behind each alarm. Chosen from 15 detectors under a frozen protocol on six greenhouse compartments.</dd>
             <dt>Impact</dt>
-            <dd>Catches faults that per-sensor alarms miss: <strong>7 of 7</strong> real faults found, the responsible variable named in <strong>91%</strong> of alarms. Refitted weekly, false alarms stay at <strong>1.7%</strong> (target 1%), against <strong>41%</strong> for a model never refitted.</dd>
+            <dd>Catches faults that per-sensor alarms miss: <strong>7 of 7</strong> real faults found, the responsible variable named in <strong>91%</strong> of alarms. Refitted weekly, out-of-sample false alarms run at <strong>1.7%</strong> against a 1% target — <strong>2.7%</strong> over the whole season — where a model never refitted sits at <strong>41%</strong>.</dd>
           </dl>
           <p class="keywords"><b>Keywords</b> Anomaly detection · Mahalanobis · MEWMA · Calibration · Explainability · Time series</p>
           <p class="links"><a class="go" href="projects/greenhouse-anomaly-detection/">Read the case study</a><a href="https://github.com/Sathapana/Greenhouse_Plant_Growth" target="_blank" rel="noopener">Code</a></p>
@@ -297,9 +297,9 @@
             <dt>Problem</dt>
             <dd>For a volatile US small cap on a given day, what is the probability of a crash within 20 trading days, and does anything predict it better than a volatility forecast?</dd>
             <dt>Solution</dt>
-            <dd>A pre-registered survival study on 590,000 stock-days: a discrete-time hazard on 22 frozen features against a volatility-forecast baseline, with time-ordered validation and a holdout run once.</dd>
+            <dd>A pre-registered survival study on 589,609 stock-days: a discrete-time hazard on 22 frozen features against a volatility-forecast baseline, with time-ordered validation and a holdout run once.</dd>
             <dt>Impact</dt>
-            <dd>Skipping each day's 10% of stocks the model ranks riskiest cuts the average loss of the worst 5% of trades by <strong>3 points</strong> on the holdout. It reduces risk; it doesn't make money.</dd>
+            <dd>Skipping each day's riskiest decile on the 30% crash event cuts the average loss of the worst 5% of trades by about <strong>3 points</strong> on the holdout, on top of inverse-volatility weighting. It reduces risk; it doesn't make money.</dd>
           </dl>
           <p class="keywords"><b>Keywords</b> Survival analysis · Cox PH · Discrete-time hazard · XGBoost · Calibration · Pre-registration</p>
           <p class="links"><a class="go" href="projects/penny-stock-survival/">Read the case study</a><a href="https://github.com/Sathapana/PennyStock_survival" target="_blank" rel="noopener">Code</a></p>
