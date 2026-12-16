@@ -259,7 +259,16 @@
         </div>
       </article>
 
-      <article class="entry solo" id="thailand-pm25-ops">
+      <article class="entry" id="thailand-pm25-ops">
+        <div class="entry-figs">
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">Le modèle</p><ol><li><b>Sources</b><span>stations au sol PCD de Thaïlande, PM2,5 horaire · CAMS et météo Open-Meteo</span></li><li><b>Cible</b><span>la médiane horaire des stations de mesure PM2.5, capteurs PCD</span></li><li class="key"><b>Candidats</b><span>persistance · même heure la veille · CAMS brut · ridge · LightGBM</span></li><li class="key"><b>Champion</b><span>erreur en validation croisée la plus basse · publié sur un dépôt de modèles Hugging Face</span></li></ol></div>
+            <div><p class="hd">La boucle</p><ol><li class="key"><b>Évaluation · minute 15</b><span>rapproche les observations arrivées en retard · historique écrit une fois sur un jeu Hugging Face</span></li><li><b>Tableau de bord · minute 20</b><span>build statique bilingue à partir des relevés</span></li><li><b>Contrôle de dérive · quotidien</b><span>réentraînement seulement si la MAE sur 7 jours dépasse sa référence d'un quart, ou SS_CAMS &lt; 0 pendant 72 h</span></li><li><b>Réentraînement · hebdomadaire</b><span>lundi 03:00 UTC, à partir des mêmes candidats</span></li></ol><p class="back">↺ le réentraînement hebdomadaire renvoie aux candidats</p></div>
+          </div>
+          <figcaption id="fig6-cap"><b>Fig. 6</b> La boucle horaire : cible médiane des stations, champion choisi en validation croisée, scoring et rapprochement en CI, contrôle de dérive à deux seuils, réentraînement hebdomadaire. Sources : configs/cities.yaml, configs/stations.yaml, configs/thresholds.yaml, .github/workflows.</figcaption>
+        </figure>
+        </div>
         <div>
           <h3><a href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">thailand-pm25-ops : prévisions horaires du PM2,5 pour sept villes thaïlandaises, évaluées sur des stations au sol</a></h3>
           <p class="meta">Projet MLOps personnel · 2026</p>
@@ -277,10 +286,10 @@
         </div>
       </article>
 
-      <article class="entry" id="greenhouse">
+      <article class="entry flip" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Nuage de points schématique sur données synthétiques, température de l'air contre humidité, standardisées : un point rouge reste dans les deux plages par variable mais hors de l'ellipse de Mahalanobis."></a>
-          <figcaption><b>Fig. 6</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
+          <figcaption><b>Fig. 7</b> Schéma sur données synthétiques : le point rouge reste dans la plage normale de chaque variable, mais hors de l'ellipse jointe à 99 %. Les alarmes par variable restent muettes ; l'ellipse, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/greenhouse-anomaly-detection/">Anomalies cachées dans le climat d'une serre</a></h3>
@@ -299,10 +308,10 @@
         </div>
       </article>
 
-      <article class="entry flip" id="penny">
+      <article class="entry" id="penny">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/penny-stock-survival/img/fig_overlay_cvar.png"><img src="../projects/penny-stock-survival/img/fig_overlay_cvar.png" width="1333" height="580" loading="lazy" alt="Intervalles de la variation de la CVaR 5 % pour six règles d'exclusion, en validation et sur le test final : seules les règles fondées sur le hazard E2 se situent nettement à droite de zéro."></a>
-          <figcaption><b>Fig. 7</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation (+2,7 pts) et sur le test final (+3,0 pts) ; les autres règles, non.</figcaption>
+          <figcaption><b>Fig. 8</b> Filtre de risque : écarter chaque jour le décile le plus risqué selon le hazard E2 réduit les pertes extrêmes en validation (+2,7 pts) et sur le test final (+3,0 pts) ; les autres règles, non.</figcaption>
         </figure>
         <div>
           <h3><a href="../projects/penny-stock-survival/">Risque de krach des penny stocks américaines</a></h3>

@@ -197,7 +197,16 @@
         </div>
       </article>
 
-      <article class="entry solo" id="thailand-pm25-ops">
+      <article class="entry" id="thailand-pm25-ops">
+        <div class="entry-figs">
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">The model</p><ol><li><b>Sources</b><span>Thai PCD ground monitors, hourly PM2.5 · Open-Meteo CAMS and weather</span></li><li><b>Target</b><span>hourly median of station PM2.5, Thai PCD monitors</span></li><li class="key"><b>Candidates</b><span>persistence · same hour yesterday · raw CAMS · ridge · LightGBM</span></li><li class="key"><b>Champion</b><span>lowest cross-validated error · published to a Hugging Face model repo</span></li></ol></div>
+            <div><p class="hd">The loop</p><ol><li class="key"><b>Score · minute 15</b><span>reconcile delayed actuals · write-once history in a Hugging Face dataset</span></li><li><b>Dashboard · minute 20</b><span>static bilingual build from the ledgers</span></li><li><b>Drift gate · daily</b><span>retrain only if 7-day MAE is a quarter above its validation baseline, or SS_CAMS &lt; 0 for 72 h</span></li><li><b>Retrain · weekly</b><span>Mondays 03:00 UTC, from the same candidates</span></li></ol><p class="back">↺ the weekly retrain closes the loop back to the candidates</p></div>
+          </div>
+          <figcaption id="fig7-cap"><b>Fig. 7</b> The hourly loop: station-median target, cross-validated champion, CI scoring and reconciliation, dual-gate drift check, weekly retraining. Sources: configs/cities.yaml, configs/stations.yaml, configs/thresholds.yaml, .github/workflows.</figcaption>
+        </figure>
+        </div>
         <div>
           <h3><a href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">thailand-pm25-ops: hourly PM2.5 forecasts for seven Thai cities, scored against ground stations</a></h3>
           <p class="meta">Personal MLOps project · 2026</p>
