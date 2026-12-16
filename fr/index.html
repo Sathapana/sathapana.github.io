@@ -259,6 +259,24 @@
         </div>
       </article>
 
+      <article class="entry solo" id="thailand-pm25-ops">
+        <div>
+          <h3><a href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">thailand-pm25-ops : prévisions horaires du PM2,5 pour sept villes thaïlandaises, évaluées sur des stations au sol</a></h3>
+          <p class="meta">Projet MLOps personnel · 2026</p>
+          <p class="print-only cv-url">sathapana.github.io/thailand-pm25-ops · github.com/Sathapana/thailand-pm25-ops</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>La pollution de l'air en Thaïlande est prévue par un modèle mondial, pas par les capteurs au ras desquels on respire, et rien ne se reboucle quand la prévision dérive. Une prévision horaire du PM2,5 n'est digne de confiance que si elle est évaluée sur des stations au sol, surveillée pour la dérive, et réentraînée quand elle se dégrade vraiment.</dd>
+            <dt>Solution</dt>
+            <dd>Un pipeline MLOps horaire, sur CPU, configuré pour 7 villes thaïlandaises : la médiane horaire du PM2,5 mesuré par les stations comme cible, une validation glissante allant de la persistance et de CAMS brut à ridge et LightGBM, et le champion à l'erreur la plus basse servi depuis un dépôt de modèles. GitHub Actions note chaque heure, rapproche les observations arrivées en retard, construit un tableau de bord statique bilingue et exécute un contrôle de dérive à deux seuils — réentraînement seulement si l'erreur glissante sur 7 jours dépasse sa référence de validation d'un quart, ou si le modèle reste derrière CAMS brut pendant 72 heures. Intervalles conformels à 80 % et 90 %, ainsi que portes de promotion et de retour arrière, ferment la boucle.</dd>
+            <dt>Impact</dt>
+            <dd>L'évaluation horaire tourne dans la CI chaque heure à la minute 15, avec un réentraînement hebdomadaire et un contrôle de dérive quotidien définis comme des workflows, pas comme des procédures. Ajouter une ville est une entrée de configuration : la tâche de scoring, le réentraînement et les constructeurs du tableau de bord lisent tous la même liste, et 7 villes sont configurées. Le tableau de bord publié affiche son horodatage de construction, le badge de dérive à deux seuils, les indicateurs PM2,5 et prévision par ville, et les épisodes d'alerte actifs. Limite actuelle : quelques semaines d'historique de stations, pas des années.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> Qualité de l'air · PM2,5 · Prévision · Intervalles conformes · Surveillance de dérive · Entraînement continu · LightGBM · MLOps · Thaïlande</p>
+          <p class="links"><a class="go" href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">Tableau de bord</a><a href="https://github.com/Sathapana/thailand-pm25-ops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/thailand-pm25-data" target="_blank" rel="noopener">Données</a></p>
+        </div>
+      </article>
+
       <article class="entry" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="../projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Nuage de points schématique sur données synthétiques, température de l'air contre humidité, standardisées : un point rouge reste dans les deux plages par variable mais hors de l'ellipse de Mahalanobis."></a>
@@ -304,8 +322,8 @@
       </article>
 
       <div class="plate-foot no-print">
-        <p>Catalogue complet — les 7 projets, dont 3 démos IA en ligne (génération ancrée, extraction structurée et synthèse vocale sans jeton).</p>
-        <a class="act" href="projects/">Tous les projets (7) →</a>
+        <p>Catalogue complet — les 8 projets, dont 3 démos IA en ligne (génération ancrée, extraction structurée et synthèse vocale sans jeton).</p>
+        <a class="act" href="projects/">Tous les projets (8) →</a>
       </div>
     </section>
 

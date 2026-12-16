@@ -206,6 +206,9 @@ figcaption b, .caption b { color: var(--ink); font-weight: 750; margin-right: 0.
 .entry.flip .entry-fig, .entry.flip .entry-figs { order: 2; }
 .entry-figs { display: grid; gap: 28px; }
 .entry.text { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+/* Figureless flagship card: one full-width column, body measure capped as in case studies. */
+.entry.solo { grid-template-columns: minmax(0, 1fr); }
+.entry.solo .psi dd { max-width: 42em; }
 .plate > .lead { margin-bottom: 28px; }
 .plate-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--ink); }
 .plate-foot p { margin: 0; font-family: var(--sans); font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); max-width: 56ch; }

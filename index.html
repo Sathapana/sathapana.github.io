@@ -262,6 +262,24 @@
         </div>
       </article>
 
+      <article class="entry solo" id="thailand-pm25-ops">
+        <div>
+          <h3><a href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">thailand-pm25-ops: hourly PM2.5 forecasts for seven Thai cities, scored against ground stations</a></h3>
+          <p class="meta">Personal MLOps project · 2026</p>
+          <p class="print-only cv-url">sathapana.github.io/thailand-pm25-ops · github.com/Sathapana/thailand-pm25-ops</p>
+          <dl class="psi">
+            <dt>Problem</dt>
+            <dd>Air pollution in Thailand is forecast from a global model, not from the monitors people actually breathe next to, and nothing closes the loop when the forecast drifts. An hourly PM2.5 forecast is only trustworthy if it is scored against ground stations, watched for drift, and retrained when it genuinely degrades.</dd>
+            <dt>Solution</dt>
+            <dd>An hourly, CPU-only MLOps pipeline configured for 7 Thai cities: the hourly median of measured station PM2.5 as the target, expanding-window cross-validation from persistence and raw CAMS to ridge and LightGBM, and the lowest-error champion served from a model repository. GitHub Actions scores every hour, reconciles delayed actuals, builds a bilingual static dashboard, and runs a dual-gate drift check — retraining only when 7-day rolling error exceeds its validation baseline by a quarter or the model trails raw CAMS for 72 hours. 80% and 90% conformal intervals, plus promotion and rollback gates, close the loop.</dd>
+            <dt>Impact</dt>
+            <dd>Hourly scoring runs in CI every hour at minute 15, with a weekly retraining job and a daily drift gate defined as workflows rather than runbooks. Adding a city is one config entry: the scoring job, retraining and dashboard builders all read the same list, and 7 cities are configured. The published dashboard shows when it was built, the dual-gate drift badge, per-city PM2.5 and forecast indicators, and active alert episodes. Current limit: weeks of station history, not years.</dd>
+          </dl>
+          <p class="keywords"><b>Keywords</b> Air quality · PM2.5 · Forecasting · Conformal prediction · Drift monitoring · Continuous training · LightGBM · MLOps · Thailand</p>
+          <p class="links"><a class="go" href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">Live dashboard</a><a href="https://github.com/Sathapana/thailand-pm25-ops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/thailand-pm25-data" target="_blank" rel="noopener">Data</a></p>
+        </div>
+      </article>
+
       <article class="entry" id="greenhouse">
         <figure class="entry-fig">
           <a class="mat fig-zoom" href="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png"><img src="projects/greenhouse-anomaly-detection/img/fig01_hidden_anomaly.png" width="840" height="650" loading="lazy" alt="Schematic scatter on synthetic data, standardised air temperature against humidity: a red point sits inside both per-variable bands but outside the Mahalanobis ellipse."></a>
@@ -307,8 +325,8 @@
       </article>
 
       <div class="plate-foot no-print">
-        <p>Full catalog — all 7 projects, including 3 live AI demos (grounded generation, structured extraction and zero-token TTS).</p>
-        <a class="act" href="projects/">All projects (7) →</a>
+        <p>Full catalog — all 8 projects, including 3 live AI demos (grounded generation, structured extraction and zero-token TTS).</p>
+        <a class="act" href="projects/">All projects (8) →</a>
       </div>
     </section>
 
