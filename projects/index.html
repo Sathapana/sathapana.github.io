@@ -210,7 +210,7 @@
         <div>
           <h3><a href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">thailand-pm25-ops: hourly PM2.5 forecasts for seven Thai cities, scored against ground stations</a></h3>
           <p class="meta">Personal MLOps project · 2026</p>
-          <p class="print-only cv-url">sathapana.github.io/thailand-pm25-ops · github.com/Sathapana/thailand-pm25-ops</p>
+          <p class="print-only cv-url">sathapana.github.io/thailand-pm25-ops · thailand-pm25-ops.streamlit.app · github.com/Sathapana/thailand-pm25-ops</p>
           <dl class="psi">
             <dt>Problem</dt>
             <dd>Air pollution in Thailand is forecast from a global model, not from the monitors people actually breathe next to, and nothing closes the loop when the forecast drifts. An hourly PM2.5 forecast is only trustworthy if it is scored against ground stations, watched for drift, and retrained when it genuinely degrades.</dd>
@@ -220,7 +220,7 @@
             <dd>Hourly scoring runs in CI every hour at minute 15, with a weekly retraining job and a daily drift gate defined as workflows rather than runbooks. Adding a city is one config entry: the scoring job, retraining and dashboard builders all read the same list, and 7 cities are configured. The published dashboard shows when it was built, the dual-gate drift badge, per-city PM2.5 and forecast indicators, and active alert episodes. Current limit: weeks of station history, not years.</dd>
           </dl>
           <p class="keywords"><b>Keywords</b> Air quality · PM2.5 · Forecasting · Conformal prediction · Drift monitoring · Continuous training · LightGBM · MLOps · Thailand</p>
-          <p class="links"><a class="go" href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">Live dashboard</a><a href="https://github.com/Sathapana/thailand-pm25-ops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/thailand-pm25-data" target="_blank" rel="noopener">Data</a></p>
+          <p class="links"><a class="go" href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">Live dashboard</a><a href="https://thailand-pm25-ops.streamlit.app/" target="_blank" rel="noopener">Interactive app</a><a href="https://github.com/Sathapana/thailand-pm25-ops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/thailand-pm25-data" target="_blank" rel="noopener">Data</a></p>
         </div>
       </article>
     </section>
