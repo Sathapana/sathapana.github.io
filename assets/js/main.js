@@ -66,13 +66,11 @@ function initLineList() {
 
 // CV: the print stylesheet lays the page out as a CV; name the PDF after it.
 function initCv() {
-  const printBtns = document.querySelectorAll("[data-print]");
-  if (!printBtns.length) return;
+  if (!document.querySelector(".cv-contact")) return;
   const title = document.title;
   const cvTitle = document.documentElement.lang === "fr" ? "CV Sathapana Chawananon" : "Sathapana Chawananon CV";
   window.addEventListener("beforeprint", () => { document.title = cvTitle; });
   window.addEventListener("afterprint", () => { document.title = title; });
-  printBtns.forEach(btn => btn.addEventListener("click", () => window.print()));
 }
 
 // The toggle is a plain link to the other language's page; remember the choice so index.html can redirect.
