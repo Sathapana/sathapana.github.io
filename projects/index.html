@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Sathapana Chawananon</title>
-  <meta name="description" content="Full project catalog of Sathapana Chawananon: research case studies, open-source Python packages, and live AI demos.">
+  <meta name="description" content="Full project catalog of Sathapana Chawananon: research case studies, open-source Python packages, and live AI apps.">
   <link rel="canonical" href="https://sathapana.github.io/projects/">
   <link rel="alternate" hreflang="en" href="https://sathapana.github.io/projects/">
   <link rel="alternate" hreflang="fr" href="https://sathapana.github.io/fr/projects/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sathapana Chawananon">
   <meta property="og:title" content="Projects · Sathapana Chawananon">
-  <meta property="og:description" content="Research case studies, open-source tooling and live AI demos by Sathapana Chawananon.">
+  <meta property="og:description" content="Research case studies, open-source tooling and live AI apps by Sathapana Chawananon.">
   <meta property="og:url" content="https://sathapana.github.io/projects/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
@@ -26,7 +26,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Projects · Sathapana Chawananon",
-    "description": "Full project catalog of Sathapana Chawananon: research case studies, open-source Python packages, and live AI demos.",
+    "description": "Full project catalog of Sathapana Chawananon: research case studies, open-source Python packages, and live AI apps.",
     "url": "https://sathapana.github.io/projects/",
     "inLanguage": "en",
     "author": {
@@ -60,7 +60,7 @@
       <a class="folio" href="../">Sathapana Chawananon <span>· Projects</span></a>
       <ul class="nav-links">
         <li><a href="#selected">Selected work</a></li>
-        <li><a href="#side-projects">Side projects</a></li>
+        <li><a href="#side-projects">Side project</a></li>
       </ul>
       <div class="tools">
         <a class="tool" id="lang-toggle" href="../fr/projects/" hreflang="fr" lang="fr" aria-label="Passer en français">FR</a>
@@ -76,13 +76,14 @@
     <section class="archive-hero wrap" aria-labelledby="projects-title">
       <a class="back" href="../">← Portfolio</a>
       <h1 id="projects-title">Projects</h1>
-      <p class="lead">Research case studies, open-source tooling and live AI demos — from white-box anomaly detection, survival analysis and day-ahead grid forecasting to statistical LLM evaluation, grounded generation and frugal AI.</p>
+      <p class="lead">Research case studies, open-source tooling and live AI apps — from white-box anomaly detection, survival analysis and day-ahead grid forecasting to statistical LLM evaluation, structured extraction, grounded generation and frugal AI.</p>
       <ul class="archive-facts">
-        <li>8 projects</li>
+        <li>7 projects</li>
         <li>2 full case studies</li>
         <li>2 live MLOps services</li>
         <li>1 PyPI library</li>
-        <li>3 live AI demos</li>
+        <li>1 live learning platform</li>
+        <li>1 live AI demo</li>
       </ul>
     </section>
 
@@ -269,11 +270,36 @@
           <p class="links"><a class="go" href="https://sathapana.github.io/thailand-pm25-ops/" target="_blank" rel="noopener">Live dashboard</a><a href="https://thailand-pm25-ops.streamlit.app/" target="_blank" rel="noopener">Interactive app</a><a href="https://github.com/Sathapana/thailand-pm25-ops" target="_blank" rel="noopener">Code</a><a href="https://huggingface.co/datasets/SathapanaC/thailand-pm25-data" target="_blank" rel="noopener">Data</a></p>
         </div>
       </article>
+
+      <article class="entry flip" id="mini-tutor">
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">SunnySpell</p><ol><li><b>Worksheet photo</b><span>a parent or teacher photographs the word list</span></li><li class="key"><b>Extract</b><span>a multimodal LLM answers in a fixed JSON schema</span></li><li class="key"><b>Check</b><span>code drops duplicates and stray characters, 40 words at most</span></li><li><b>Practise</b><span>flashcards and spelling games</span></li><li><b>Class results</b><span>marked automatically for the teacher</span></li></ol></div>
+            <div><p class="hd">Mama Math</p><ol><li><b>Animated lesson</b><span>narration generated in advance</span></li><li><b>Answer</b><span>with step-by-step hints</span></li><li class="key"><b>Diagnose</b><span>8 common fraction mistakes</span></li><li class="key"><b>Adapt</b><span>3 right in a row: harder · 2 wrong: easier</span></li></ol><p class="back">↺ sets the difficulty of the next exercise</p></div>
+          </div>
+          <figcaption id="fig9-cap"><b>Fig. 9</b> The two apps. SunnySpell turns a worksheet photo into practice, with code checking the model's output before a child sees it; Mama Math names the mistake behind a wrong fraction answer and adjusts the next exercise.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://www.mini-tutor.com/" target="_blank" rel="noopener">Mini Tutor: English spelling and visual maths for Thai primary-school children</a></h3>
+          <p class="meta">Live product, in Thai · since December 2026</p>
+          <p class="print-only cv-url">www.mini-tutor.com · sunnyspell.mini-tutor.com · mamamath.mini-tutor.com</p>
+          <dl class="psi">
+            <dt>Problem</dt>
+            <dd>Thai children bring home weekly English word lists with no meaning or pronunciation they can read, and often meet fractions as rules to memorise. Parents and teachers rarely see where a child is stuck. The first version was built for my younger sister.</dd>
+            <dt>Solution</dt>
+            <dd>Two web apps under one site, designed, built and run end to end. SunnySpell reads a photo of a worksheet with a multimodal LLM and returns a structured word list (Thai meaning, pronunciation in Thai script, example sentence) that code checks before a child practises it; teachers set homework and see class results. Mama Math teaches fractions and decimals through animation, adapts difficulty to recent answers and recognises 8 common fraction mistakes. AI quotas and access rights are enforced on the server, not in the browser.</dd>
+            <dt>Impact</dt>
+            <dd>Live on three sites since December 2026: <strong>14</strong> animated maths lessons and <strong>18</strong> decimal practice episodes, plus classrooms of up to <strong>60</strong> pupils with automatic marking. Lesson narration is generated in advance, so maths lessons use no AI tokens. Current limit: just launched, so no measured learning outcomes yet.</dd>
+          </dl>
+          <p class="keywords"><b>Keywords</b> Multimodal LLM · Structured extraction · Gemini · Adaptive learning · Pre-generated TTS · React · TypeScript · Cloudflare Workers · Firebase · Cloud Run</p>
+          <p class="links"><a class="go" href="https://www.mini-tutor.com/" target="_blank" rel="noopener">Website</a><a href="https://sunnyspell.mini-tutor.com/" target="_blank" rel="noopener">SunnySpell</a><a href="https://mamamath.mini-tutor.com/" target="_blank" rel="noopener">Mama Math</a><a href="https://sunnyspell.mini-tutor.com/#demo=teacher" target="_blank" rel="noopener">Demo classroom</a></p>
+        </div>
+      </article>
     </section>
 
     <section id="side-projects" class="plate wrap" aria-labelledby="side-h">
-      <header class="plate-head"><h2 id="side-h">Side projects &amp; live AI demos</h2><span class="pl">Plate II</span></header>
-      <p class="lead">Personal apps built for family and curiosity — playgrounds for numerical ephemerides, grounded LLM writing, structured extraction and zero-token frugal AI.</p>
+      <header class="plate-head"><h2 id="side-h">Side project &amp; live AI demo</h2><span class="pl">Plate II</span></header>
+      <p class="lead">A personal app built out of curiosity — a playground for numerical ephemerides and grounded LLM writing.</p>
 
       <article class="entry text" id="hora">
         <div>
@@ -294,43 +320,7 @@
         </div>
       </article>
 
-      <article class="entry text" id="sunny-spell">
-        <div>
-          <h3><a href="https://sunny-spell.ai.studio" target="_blank" rel="noopener">SunnySpell: English spelling and vocabulary trainer for Thai children</a></h3>
-          <p class="meta">Hobby project, live demo · 2026</p>
-        </div>
-        <div>
-          <dl class="psi">
-            <dt>Problem</dt>
-            <dd>Thai primary-school children bring home weekly English word lists, but a bare list gives no Thai meaning, no pronunciation a child can read, and little reason to practise every day. Built first for my younger sister.</dd>
-            <dt>Solution</dt>
-            <dd>A gamified web app built on the child's real homework. Parents paste a whole word table from LINE, Excel or Word, multi-word phrases included. Each word is graded P.1–P.6 (Thai primary grades 1–6) and gets a Thai translation, a pronunciation guide in Thai script and an example sentence. Children practise with flashcards, recall quizzes and read-aloud audio. An AI owl suggests related new words for their grade, skipping words already learned, and writes a memory trick for each word.</dd>
-            <dt>Impact</dt>
-            <dd>Turns weekly homework into short daily practice, sustained by points, streaks, weekly mastery goals, badges and a leaderboard. A PIN-locked parent area manages several child profiles.</dd>
-          </dl>
-          <p class="keywords"><b>Keywords</b> Google AI Studio · Gemini · LLM content generation · Text-to-speech · Gamification · Thai / English</p>
-          <p class="links"><a class="go" href="https://sunny-spell.ai.studio" target="_blank" rel="noopener">Live demo</a></p>
-        </div>
-      </article>
 
-      <article class="entry text" id="nu-rak-lek">
-        <div>
-          <h3><a href="https://mama-math.ai.studio" target="_blank" rel="noopener"><span lang="th">หนูรักเลข</span> (Nu Rak Lek): a visual fractions course for children</a></h3>
-          <p class="meta">Hobby project, live demo · 2026</p>
-        </div>
-        <div>
-          <dl class="psi">
-            <dt>Problem</dt>
-            <dd>Children aged about 8–11 (P.3–P.5) often meet fractions as rules to memorise, where a wrong answer feels like failing, and parents rarely see where a child is actually stuck.</dd>
-            <dt>Solution</dt>
-            <dd>Eight animated 3–5 minute lessons using pizzas, fraction bars and number lines, running from what a fraction means to unlike denominators, improper fractions and word problems. Exercises mix drag-to-fill, matching, calculation and real-life problems, with step-by-step hints and an adaptive 5-question daily mission. Wrong answers never cost points; retrying earns effort points.</dd>
-            <dt>Impact</dt>
-            <dd>The AI teacher narration is 76 clips generated in advance and bundled with the app, so lessons use no AI tokens. A parent/teacher dashboard shows a 7-day accuracy trend, accuracy for each topic against a 75% mastery threshold, hints per question, thinking time, and recurring mistakes with tips for talking about them at home. All data stays on the device.</dd>
-          </dl>
-          <p class="keywords"><b>Keywords</b> Google AI Studio · Adaptive learning · Pre-generated TTS · Learning analytics · On-device data · Modular curriculum</p>
-          <p class="links"><a class="go" href="https://mama-math.ai.studio" target="_blank" rel="noopener">Live demo</a></p>
-        </div>
-      </article>
     </section>
   </main>
 

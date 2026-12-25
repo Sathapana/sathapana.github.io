@@ -411,9 +411,34 @@
         </div>
       </article>
 
+      <article class="entry flip" id="mini-tutor">
+        <figure class="entry-fig">
+          <div class="mat svg flow">
+            <div><p class="hd">SunnySpell</p><ol><li><b>Photo de la fiche</b><span>un parent ou un enseignant photographie la liste de mots</span></li><li class="key"><b>Extraire</b><span>un LLM multimodal répond dans un schéma JSON fixe</span></li><li class="key"><b>Vérifier</b><span>le code retire doublons et caractères parasites, 40 mots au plus</span></li><li><b>S'entraîner</b><span>cartes mémoire et jeux d'orthographe</span></li><li><b>Résultats de la classe</b><span>corrigés automatiquement pour l'enseignant</span></li></ol></div>
+            <div><p class="hd">Mama Math</p><ol><li><b>Leçon animée</b><span>narration générée à l'avance</span></li><li><b>Réponse</b><span>avec des indices pas à pas</span></li><li class="key"><b>Diagnostiquer</b><span>8 erreurs courantes sur les fractions</span></li><li class="key"><b>Adapter</b><span>3 bonnes de suite : plus dur · 2 erreurs : plus facile</span></li></ol><p class="back">↺ règle la difficulté de l'exercice suivant</p></div>
+          </div>
+          <figcaption id="fig10-cap"><b>Fig. 10</b> Les deux applications. SunnySpell transforme la photo d'une fiche en entraînement, et le code vérifie la sortie du modèle avant que l'enfant ne la voie ; Mama Math nomme l'erreur derrière une réponse fausse sur les fractions et ajuste l'exercice suivant.</figcaption>
+        </figure>
+        <div>
+          <h3><a href="https://www.mini-tutor.com/" target="_blank" rel="noopener">Mini Tutor : orthographe anglaise et maths visuelles pour les écoliers thaïlandais</a></h3>
+          <p class="meta">Produit en ligne, en thaï · depuis décembre 2026</p>
+          <p class="print-only cv-url">www.mini-tutor.com · sunnyspell.mini-tutor.com · mamamath.mini-tutor.com</p>
+          <dl class="psi">
+            <dt>Problème</dt>
+            <dd>Les écoliers thaïlandais rapportent chaque semaine des listes de mots anglais sans traduction ni prononciation lisible pour eux, et abordent souvent les fractions comme des règles à apprendre par cœur. Parents et enseignants voient rarement où l'enfant bloque. La première version a été conçue pour ma petite sœur.</dd>
+            <dt>Solution</dt>
+            <dd>Deux applications web réunies sur un même site, conçues, développées et exploitées de bout en bout. SunnySpell lit la photo d'une fiche avec un LLM multimodal et renvoie une liste de mots structurée (sens en thaï, prononciation en alphabet thaï, phrase d'exemple), vérifiée par le code avant que l'enfant ne s'entraîne ; les enseignants donnent des devoirs et voient les résultats de la classe. Mama Math enseigne les fractions et les décimaux par l'animation, adapte la difficulté aux dernières réponses et reconnaît 8 erreurs courantes sur les fractions. Les quotas d'IA et les droits d'accès sont contrôlés côté serveur, pas dans le navigateur.</dd>
+            <dt>Impact</dt>
+            <dd>En ligne sur trois sites depuis décembre 2026 : <strong>14</strong> leçons de maths animées et <strong>18</strong> épisodes d'exercices sur les décimaux, ainsi que des classes jusqu'à <strong>60</strong> élèves avec correction automatique. La narration des leçons est générée à l'avance : les leçons de maths ne consomment aucun jeton d'IA. Limite actuelle : lancement tout récent, les effets sur l'apprentissage n'ont pas encore été mesurés.</dd>
+          </dl>
+          <p class="keywords"><b>Mots-clés</b> LLM multimodal · Extraction structurée · Gemini · Apprentissage adaptatif · Synthèse vocale pré-générée · React · TypeScript · Cloudflare Workers · Firebase · Cloud Run</p>
+          <p class="links"><a class="go" href="https://www.mini-tutor.com/" target="_blank" rel="noopener">Site web</a><a href="https://sunnyspell.mini-tutor.com/" target="_blank" rel="noopener">SunnySpell</a><a href="https://mamamath.mini-tutor.com/" target="_blank" rel="noopener">Mama Math</a><a href="https://sunnyspell.mini-tutor.com/#demo=teacher" target="_blank" rel="noopener">Classe de démonstration</a></p>
+        </div>
+      </article>
+
       <div class="plate-foot no-print">
-        <p>Catalogue complet — les 8 projets, dont 3 démos IA en ligne (génération ancrée, extraction structurée et synthèse vocale sans jeton).</p>
-        <a class="act" href="projects/">Tous les projets (8) →</a>
+        <p>Catalogue complet — les 7 projets, dont une démo en ligne de rédaction par LLM ancrée dans des résultats calculés.</p>
+        <a class="act" href="projects/">Tous les projets (7) →</a>
       </div>
     </section>
 
@@ -513,7 +538,7 @@
         </div>
         <div>
           <h3>MLOps et ingénierie</h3>
-          <ul><li>Python</li><li>SQL</li><li>FastAPI</li><li>dbt · Postgres</li><li>MLflow · Prefect</li><li>Docker</li><li>Next.js</li><li>Git</li><li>CI/CD (GitHub Actions)</li><li>pytest</li><li>uv</li><li>Packaging PyPI</li><li>Harnais d'évaluation et garde-fous QA</li></ul>
+          <ul><li>Python</li><li>SQL</li><li>FastAPI</li><li>dbt · Postgres</li><li>MLflow · Prefect</li><li>Docker</li><li>TypeScript · React</li><li>Next.js</li><li>Cloudflare Workers · D1</li><li>Firebase · Cloud Run</li><li>Git</li><li>CI/CD (GitHub Actions)</li><li>pytest</li><li>uv</li><li>Packaging PyPI</li><li>Harnais d'évaluation et garde-fous QA</li></ul>
         </div>
         <div>
           <h3>Bagage scientifique</h3>
